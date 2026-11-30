@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retail Onboarding Hub | FutureSports concept demos by Virginia Shipp</title>
+  <meta name="description" content="A beginner-friendly guide to micro NBA team index futures: what an index future is, standard vs micro sizing, a P&amp;L calculator, risks, and FAQs. Concept demo. Example data only.">
+  <meta name="theme-color" content="#0d1014">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Retail Onboarding Hub | Concept demo by Virginia Shipp">
+  <meta property="og:description" content="Plain-language basics, a working P&amp;L calculator, and a launch-week education checklist. Not an official FutureSports product.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="css/site.css">
+  <script>document.documentElement.className += ' js';</script>
+  <script src="js/data.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body data-page="retail">
+<a class="skip" href="#main">Skip to content</a>
+<div class="top">
+  <div class="banner" role="note" aria-label="Example data notice">
+    <p>Concept demo. All numbers are example data, not real FSPI data.</p>
+  </div>
+  <header class="site-header on-dark">
+    <div class="wrap nav-row">
+      <a class="mark" href="index.html" aria-label="Home. Virginia Shipp concept demos">
+        <span class="mark-badge" aria-hidden="true">VS</span>
+        <span class="mark-text">
+          <span class="mark-name">Virginia Shipp</span>
+          <span class="mark-sub">Concept demos</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        Menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="explainer.html">Desk</a></li>
+          <li><a href="movers.html">Movers</a></li>
+          <li><a href="womens.html">Women's</a></li>
+          <li><a href="retail.html" aria-current="page">Retail</a></li>
+          <li><a href="firms.html">Firms</a></li>
+          <li><a href="partners.html">Partners</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+</div>
+
+<main id="main">
+  <section class="page-head on-dark">
+    <div class="wrap head-grid">
+      <div>
+        <p class="eyebrow"><span class="num">04</span> Onboarding</p>
+        <h1>Retail Onboarding Hub</h1>
+        <p class="lede">A plain-language starting point for fans who want to trade micro NBA team index contracts. Education only, not financial advice.</p>
+      </div>
+      <aside class="why">
+        <h2 class="why-label">Why this helps FutureSports</h2>
+        <p>Retail traders are a target for this launch. Fans who understand the sizing and the risks are more likely to place a first trade, and to come back for a second.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section flush-top" aria-labelledby="basics-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Start here</p>
+        <h2 id="basics-title">What is an index future?</h2>
+        <p class="section-intro">Three ideas. That is the whole product.</p>
+      </header>
+      <ol class="steps">
+        <li>
+          <h3>The index</h3>
+          <p>A number that tracks how a team is performing. It moves after games. It is built from performance, not only from wins and losses.</p>
+        </li>
+        <li>
+          <h3>The future</h3>
+          <p>A contract whose value follows that number. Buy if you think the index will rise. Sell if you think it will fall.</p>
+        </li>
+        <li>
+          <h3>The account</h3>
+          <p>You trade through a brokerage firm that offers CME futures. Prices come from buyers and sellers in the market.</p>
+        </li>
+      </ol>
+      <div class="callout gap-top">
+        <strong>Launch timing</strong>
+        <p>CME has announced monthly and weekly NBA team index futures for December 15, 2026, pending regulatory review. Until then, nothing here can be traded.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint" aria-labelledby="size-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Sizing</p>
+        <h2 id="size-title">Standard vs micro</h2>
+        <p class="section-intro">Same index. Same direction. The micro is one hundredth of the size, which makes it the natural place to start.</p>
+      </header>
+
+      <div class="grid-2">
+        <div class="size-card is-micro on-dark">
+          <span class="tag tag-announced">Announced size</span>
+          <h3 class="mt-sm">Micro contract</h3>
+          <p class="size-mult">$0.10</p>
+          <p class="size-unit">times the index</p>
+          <p class="size-copy">Each index point is worth ten cents per contract. Built for learning with less at stake.</p>
+        </div>
+        <div class="size-card">
+          <span class="tag tag-announced">Announced size</span>
+          <h3 class="mt-sm">Standard contract</h3>
+          <p class="size-mult">$10</p>
+          <p class="size-unit">times the index</p>
+          <p class="size-copy">Each index point is worth ten dollars per contract. One hundred times the micro.</p>
+        </div>
+      </div>
+
+      <div class="panel gap-top">
+        <div class="panel-head">
+          <h3 class="panel-title">What that means at an example index level of 1,000</h3>
+          <span class="tag tag-illus">Illustrative math</span>
+        </div>
+        <div class="table-scroll">
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">Per contract</th>
+                <th scope="col" class="num">Micro</th>
+                <th scope="col" class="num">Standard</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Index value the contract tracks</th>
+                <td class="num">$100.00</td>
+                <td class="num">$10,000.00</td>
+              </tr>
+              <tr>
+                <th scope="row">Index moves 1 point</th>
+                <td class="num">$0.10</td>
+                <td class="num">$10.00</td>
+              </tr>
+              <tr>
+                <th scope="row">Index moves 10 points</th>
+                <td class="num">$1.00</td>
+                <td class="num">$100.00</td>
+              </tr>
+              <tr>
+                <th scope="row">Index moves 25 points</th>
+                <td class="num">$2.50</td>
+                <td class="num">$250.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note mt-sm">Illustrative only. The 1,000 level is an invented example. The math leaves out fees, commissions, and margin. Final contract terms come from CME.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="calculator" aria-labelledby="calc-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Try it</p>
+        <h2 id="calc-title">P&amp;L calculator</h2>
+        <p class="section-intro">Pick a size, set an index move in points, and see the illustrative dollars. Move the slider to feel the difference between the two sizes.</p>
+      </header>
+
+      <form class="calc" id="calc" novalidate>
+        <div class="calc-inputs">
+          <fieldset class="seg">
+            <legend>Contract size</legend>
+            <div class="seg-row">
+              <label><input type="radio" name="size" value="micro" checked><span>Micro <small>$0.10 × index</small></span></label>
+              <label><input type="radio" name="size" value="standard"><span>Standard <small>$10 × index</small></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="seg">
+            <legend>Your position</legend>
+            <div class="seg-row">
+              <label><input type="radio" name="side" value="buy" checked><span>Bought <small>gains if the index rises</small></span></label>
+              <label><input type="radio" name="side" value="sell"><span>Sold <small>gains if the index falls</small></span></label>
+            </div>
+          </fieldset>
+
+          <div class="calc-row">
+            <div class="field">
+              <label for="calc-contracts">Number of contracts</label>
+              <input type="number" id="calc-contracts" name="contracts" min="0" max="1000" step="1" value="1" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="calc-move">Index move, in points</label>
+              <input type="number" id="calc-move" name="move" step="0.1" value="5" inputmode="decimal">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="calc-move-range">Drag to change the index move</label>
+            <input type="range" id="calc-move-range" min="-50" max="50" step="0.5" value="5">
+            <p class="field-hint">From a 50-point fall to a 50-point rise. Use a negative number for a fall.</p>
+          </div>
+        </div>
+
+        <div class="calc-result on-dark">
+          <div class="panel-head">
+            <span class="calc-label">Illustrative profit or loss</span>
+            <span class="tag tag-illus">Illustrative</span>
+          </div>
+          <output class="calc-value" id="calc-value" for="calc-contracts calc-move calc-move-range">$0.00</output>
+          <p class="calc-formula" id="calc-formula"></p>
+          <div class="calc-compare">
+            <div>
+              <span class="calc-label" id="calc-this-label">Micro size</span>
+              <span class="num" id="calc-this"></span>
+            </div>
+            <div>
+              <span class="calc-label" id="calc-other-label">Standard size, same trade</span>
+              <span class="num" id="calc-other"></span>
+            </div>
+          </div>
+          <p class="note">Illustrative math using the announced $10 and $0.10 sizes. It leaves out fees, commissions, and margin, and it is not a forecast. Final contract terms come from CME. Launch on December 15, 2026 is pending regulatory review.</p>
+        </div>
+      </form>
+      <noscript><p class="callout mt-sm">The calculator needs JavaScript. The sizing table above shows the same math.</p></noscript>
+    </div>
+  </section>
+
+  <section class="section tint" aria-labelledby="risk-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Before you trade</p>
+        <h2 id="risk-title">The risks, in plain words</h2>
+        <p class="section-intro">Futures are not a game. Read these first.</p>
+      </header>
+      <div class="risk-grid">
+        <div class="risk">
+          <h3>You can lose money</h3>
+          <p>Gains and losses are real dollars, settled in your account. Losses can add up quickly when the index moves against you.</p>
+        </div>
+        <div class="risk">
+          <h3>Margin cuts both ways</h3>
+          <p>You post a deposit, called margin, that is smaller than the contract's full value. Your gain or loss is based on the full contract, so a loss can be bigger than the deposit.</p>
+        </div>
+        <div class="risk">
+          <h3>New markets can be thin</h3>
+          <p>With few buyers and sellers, the gap between the buy price and the sell price can be wide. It can be hard to get out at the price you want.</p>
+        </div>
+        <div class="risk">
+          <h3>A win is not a guarantee</h3>
+          <p>The index tracks performance, not only results. A team can win and its index can still fall. See the <a href="explainer.html">Explainer Desk</a>.</p>
+        </div>
+        <div class="risk">
+          <h3>Contracts expire</h3>
+          <p>Weekly and monthly contracts end on set dates. Know which one you hold and when it ends before you trade.</p>
+        </div>
+        <div class="risk">
+          <h3>Start small</h3>
+          <p>The micro size exists so people can learn with less at stake. Only trade money you can afford to lose.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title">
+    <div class="wrap split">
+      <header class="section-head">
+        <p class="kicker">FAQs</p>
+        <h2 id="faq-title">Questions a new trader asks</h2>
+        <p class="section-intro">Short answers. Where the answer belongs to CME or your broker, it says so.</p>
+      </header>
+      <div>
+        <details class="faq">
+          <summary>Is this the same as a sports bet?</summary>
+          <div class="faq-body">
+            <p>It works differently. A bet pays a fixed amount on one outcome. An index future has no fixed payout. Its value moves with a team performance index, and you can buy or sell while the market is open. It trades through brokerage firms, like other futures.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>My team won. Why did its index fall?</summary>
+          <div class="faq-body">
+            <p>Because the index measures how the team played, not only whether it won. A narrow win with poor shooting and a lot of turnovers can pull an index down. The <a href="explainer.html">Explainer Desk</a> walks through an example.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>What is the difference between standard and micro?</summary>
+          <div class="faq-body">
+            <p>Size. The standard contract is $10 times the index. The micro is $0.10 times the index, or one hundredth of the standard. They follow the same index.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>How much money do I need to start?</summary>
+          <div class="faq-body">
+            <p>Your broker sets the deposit, called margin, for each contract. This page does not quote margin amounts. Check with your broker before you trade.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>Where can I trade these contracts?</summary>
+          <div class="faq-body">
+            <p>Through brokerage firms that offer CME futures. Not every broker will offer every contract on day one. Ask yours.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>When do they start trading?</summary>
+          <div class="faq-body">
+            <p>CME has announced December 15, 2026 for monthly and weekly NBA team index futures. That date is pending regulatory review.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>Do I have to hold a contract until it ends?</summary>
+          <div class="faq-body">
+            <p>No. You can close a position by making the opposite trade, as long as someone is there to take the other side. In a thin market that can take time or cost more.</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>Are the numbers on this site real?</summary>
+          <div class="faq-body">
+            <p>No. Every index level, move, and dollar figure here is invented example data. For real values and contract terms, go to FutureSports, CME, and your broker.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint" aria-labelledby="launch-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">For the FutureSports team</p>
+        <h2 id="launch-title">Launch-week education checklist</h2>
+        <p class="section-intro">A sample plan for the week of December 15, 2026. It assumes the launch date holds through regulatory review.</p>
+      </header>
+
+      <div class="split even">
+        <div data-checklist>
+          <h3 class="check-group">Before launch</h3>
+          <ul class="checklist">
+            <li><label class="check"><input type="checkbox"><span class="check-text"><strong>Publish a one-page "What is a team index?" explainer</strong><span>One screen, no jargon, with the win-but-fell example up front.</span></span></label></li>
+            <li><label class="check"><input type="checkbox"><span class="check-text"><strong>Ship a sizing card: standard vs micro</strong><span>One image that brokers can drop into an app or an email.</span></span></label></li>
+            <li><label class="check"><input type="checkbox"><span class="check-text"><strong>Write a 12-term glossary</strong><span>Index, future, contract, margin, expiry, bid, ask, and the rest.</span></span></label></li>
+            <li><label class="check"><input type="checkbox"><span class="check-text"><strong>Brief broker support teams</strong><span>A short FAQ so the first support ticket gets a good answer.</span></span></label></li>
+          </ul>
+
+          <h3 class="check-group">Launch day, Tuesday, December 15</h3>
+          <ul class="checklist">
+            <li><label class="check"><input type="checkbox"><span class="check-text"><strong>Post a "how to read the quote screen" walkthrough</strong><span>Show a micro contract from quote to order ticket.</span></span></label></li>
+            <li><label class="check"><input type="checkbox"><span class="check-text"><strong>Hold a live Q&amp;A with a broker educator</strong><span>Thirty minutes, fan questions first.</span></span></label></li>
+          </ul>
+
+          <h3 class="check-group">Rest of launch week</h3>
+          <ul class="checklist">
+            <li><label class="check"><input type="checkbox"><span class="check-text"><strong>Run the daily movers recap on X</strong><span>Same format every day. See the <a href="movers.html">Movers demo</a>.</span></span></label></li>
+            <li><label class="check"><input type="checkbox"><span class="check-text"><strong>Explain the first real win-but-fell game</strong><span>It will come up early. Have the explainer ready before it does.</span></span></label></li>
+            <li><label class="check"><input type="checkbox"><span class="check-text"><strong>Friday recap: what fans asked most</strong><span>Turn the top five questions into next week's content.</span></span></label></li>
+          </ul>
+          <p class="check-count" data-check-count aria-live="polite">0 of 9 done</p>
+        </div>
+
+        <div>
+          <h3 class="check-group">Broker partner content ideas</h3>
+          <div class="grid-2">
+            <div class="idea">
+              <span class="tag tag-kind">Video</span>
+              <h3>The 60-second explainer</h3>
+              <p>What a team index is, in one take, for the broker's own channels.</p>
+            </div>
+            <div class="idea">
+              <span class="tag tag-kind">In-app</span>
+              <h3>Sizing tooltip</h3>
+              <p>A tap on the contract name shows what one index point is worth.</p>
+            </div>
+            <div class="idea">
+              <span class="tag tag-kind">Walkthrough</span>
+              <h3>First trade with a micro</h3>
+              <p>Step by step, from finding the contract to closing the position.</p>
+            </div>
+            <div class="idea">
+              <span class="tag tag-kind">Email</span>
+              <h3>Three notes in launch week</h3>
+              <p>What it is, how sizing works, and what to know about risk.</p>
+            </div>
+            <div class="idea">
+              <span class="tag tag-kind">Risk</span>
+              <h3>A risk page in plain words</h3>
+              <p>The six risks above, in the broker's voice and approved by its compliance team.</p>
+            </div>
+            <div class="idea">
+              <span class="tag tag-kind">Live</span>
+              <h3>Co-hosted fan session</h3>
+              <p>A broker educator and a FutureSports voice take questions together.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer on-dark">
+  <div class="wrap footer-row">
+    <div>
+      <p class="footer-line">Built by Virginia Shipp as a concept portfolio for FutureSports. Example data only.</p>
+      <p class="footer-fine">Not affiliated with or endorsed by FutureSports, CME Group, or the NBA. Nothing here is financial advice. Contact: <a href="mailto:virginiashipp21@gmail.com">virginiashipp21@gmail.com</a></p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="footer-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="explainer.html">Desk</a></li>
+        <li><a href="movers.html">Movers</a></li>
+        <li><a href="womens.html">Women's</a></li>
+        <li><a href="retail.html">Retail</a></li>
+        <li><a href="firms.html">Firms</a></li>
+        <li><a href="partners.html">Partners</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

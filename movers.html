@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Movers Recap for X | FutureSports concept demos by Virginia Shipp</title>
+  <meta name="description" content="A daily index movers post and share card for X, built from one example session. Concept demo by Virginia Shipp. Example data only.">
+  <meta name="theme-color" content="#0d1014">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Daily Movers Recap for X | Concept demo by Virginia Shipp">
+  <meta property="og:description" content="Biggest gainers and losers, a ready post, and a share card, all on example data. Not an official FutureSports product.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="css/site.css">
+  <script>document.documentElement.className += ' js';</script>
+  <script src="js/data.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body data-page="movers">
+<a class="skip" href="#main">Skip to content</a>
+<div class="top">
+  <div class="banner" role="note" aria-label="Example data notice">
+    <p>Concept demo. All numbers are example data, not real FSPI data.</p>
+  </div>
+  <header class="site-header on-dark">
+    <div class="wrap nav-row">
+      <a class="mark" href="index.html" aria-label="Home. Virginia Shipp concept demos">
+        <span class="mark-badge" aria-hidden="true">VS</span>
+        <span class="mark-text">
+          <span class="mark-name">Virginia Shipp</span>
+          <span class="mark-sub">Concept demos</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        Menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="explainer.html">Desk</a></li>
+          <li><a href="movers.html" aria-current="page">Movers</a></li>
+          <li><a href="womens.html">Women's</a></li>
+          <li><a href="retail.html">Retail</a></li>
+          <li><a href="firms.html">Firms</a></li>
+          <li><a href="partners.html">Partners</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+</div>
+
+<main id="main">
+  <section class="page-head on-dark">
+    <div class="wrap head-grid">
+      <div>
+        <p class="eyebrow"><span class="num">02</span> Distribution</p>
+        <h1>Daily Movers Recap for X</h1>
+        <p class="lede">One example session in. One post and one share card out. The biggest gainers, the biggest losers, and the one move worth explaining.</p>
+      </div>
+      <aside class="why">
+        <h2 class="why-label">Why this helps FutureSports</h2>
+        <p>The indexes move every game night. A short daily recap keeps them in the sports conversation where fans already are, and gives brokers and partners something easy to repost.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section flush-top" aria-labelledby="board-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Step 1</p>
+        <h2 id="board-title">Pick a session, find the movers</h2>
+        <p class="section-intro" id="movers-session-label">Example session.</p>
+      </header>
+
+      <div class="controls">
+        <div class="field">
+          <label for="session-select">Example session</label>
+          <select id="session-select"></select>
+          <p class="field-hint">Sessions are numbered, not dated. None of them is a real trading day.</p>
+        </div>
+        <div class="field">
+          <label class="check-inline" for="include-callout">
+            <input type="checkbox" id="include-callout" checked>
+            Add the "score and index disagreed" line
+          </label>
+          <p class="field-hint" id="callout-hint"></p>
+        </div>
+      </div>
+      <noscript><p class="callout">This demo builds its example numbers with JavaScript. Turn it on to see the movers.</p></noscript>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head">
+            <h3 class="panel-title">Biggest gainers</h3>
+            <span class="tag tag-example">Example data</span>
+          </div>
+          <ol class="mover-list" id="gainers"></ol>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h3 class="panel-title">Biggest losers</h3>
+            <span class="tag tag-example">Example data</span>
+          </div>
+          <ol class="mover-list" id="losers"></ol>
+        </div>
+      </div>
+      <p class="note mt-sm">Team names link to the Explainer Desk, opened on that game.</p>
+    </div>
+  </section>
+
+  <section class="section tint" aria-labelledby="post-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Step 2</p>
+        <h2 id="post-title">The post and the share card</h2>
+        <p class="section-intro">The text fits in one post. The card is a designed layout sized like a social image. Both carry the example-data label, so it travels with them.</p>
+      </header>
+
+      <div class="post-grid">
+        <div>
+          <div class="post">
+            <div class="post-head">
+              <div class="post-avatar" aria-hidden="true">IDX</div>
+              <div>
+                <div class="post-name">Your account here</div>
+                <div class="post-handle">@your_handle, mock preview</div>
+              </div>
+            </div>
+            <div class="post-body" id="post-body"></div>
+            <div class="post-foot">
+              <span id="post-count"></span>
+              <span>Post text preview</span>
+            </div>
+          </div>
+          <div class="copy-row">
+            <button class="btn" type="button" id="copy-post">Copy post text</button>
+            <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <figure class="share-wrap">
+          <div class="share-card on-dark" id="share-card">
+            <div class="sc-top">
+              <div class="sc-title">NBA index<br><em>movers</em></div>
+              <div class="sc-session"><strong id="sc-session">Example session</strong><br>Not a real trading day</div>
+            </div>
+            <div class="sc-cols">
+              <div>
+                <div class="sc-col-title">Biggest gainers</div>
+                <div id="sc-gainers"></div>
+              </div>
+              <div>
+                <div class="sc-col-title">Biggest losers</div>
+                <div id="sc-losers"></div>
+              </div>
+            </div>
+            <p class="sc-callout" id="sc-callout"></p>
+            <div class="sc-foot">
+              <span>Concept demo. All numbers are example data, not real FSPI data.</span>
+              <span>Concept by Virginia Shipp</span>
+            </div>
+          </div>
+          <figcaption class="note mt-sm">Share card mockup. It is a styled layout on this page, not an exported image.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="run-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Step 3</p>
+        <h2 id="run-title">How it would run for real</h2>
+        <p class="section-intro">This page runs on invented numbers. A live version would need a data license and FutureSports sign-off. The routine itself is simple.</p>
+      </header>
+      <ol class="steps">
+        <li>
+          <h3>Read the day's values</h3>
+          <p>After official values publish, a small script reads the licensed feed and ranks the day's moves.</p>
+        </li>
+        <li>
+          <h3>Draft the post and card</h3>
+          <p>The same template fills in every day. If a team won and its index fell, that becomes the line worth explaining.</p>
+        </li>
+        <li>
+          <h3>A person approves it</h3>
+          <p>Someone on the team reads it, edits the voice, and posts. Nothing goes out on its own.</p>
+        </li>
+      </ol>
+
+      <div class="grid-2 gap-top">
+        <div class="callout">
+          <strong>What I would track</strong>
+          <p>Reposts from brokers and partners. Clicks through to the explainer. Whether traders start replying with questions. Reach matters less than who is in the replies.</p>
+        </div>
+        <div class="callout callout-volt">
+          <strong>What it will not do</strong>
+          <p>A daily post does not create liquidity. It keeps the indexes visible and gives people a reason to look again tomorrow.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer on-dark">
+  <div class="wrap footer-row">
+    <div>
+      <p class="footer-line">Built by Virginia Shipp as a concept portfolio for FutureSports. Example data only.</p>
+      <p class="footer-fine">Not affiliated with or endorsed by FutureSports, CME Group, or the NBA. Nothing here is financial advice. Contact: <a href="mailto:virginiashipp21@gmail.com">virginiashipp21@gmail.com</a></p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="footer-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="explainer.html">Desk</a></li>
+        <li><a href="movers.html">Movers</a></li>
+        <li><a href="womens.html">Women's</a></li>
+        <li><a href="retail.html">Retail</a></li>
+        <li><a href="firms.html">Firms</a></li>
+        <li><a href="partners.html">Partners</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,346 @@
+/*
+  Example data for the concept demos.
+
+  Every number in this file is invented. The games, scores, stat lines, index
+  levels, and moves are generated in the browser from a fixed seed, so each
+  visit shows the same figures. Nothing is fetched. Nothing here comes from
+  FutureSports, CME Group, or any league.
+
+  The scoring model below is made up to show the idea of a performance index.
+  It is not the FSPI methodology and does not try to approximate it.
+*/
+(function (root) {
+  'use strict';
+
+  var MODEL = {
+    base: 1000,
+    resultPoints: 3,
+    marginPerPoint: 0.15,
+    marginCap: 20,
+    shootingPerPoint: 0.7,
+    shootingBaseline: 52,
+    turnoverPerUnit: 0.5,
+    turnoverBaseline: 14,
+    reboundPerUnit: 0.2
+  };
+
+  var CONTRACT = {
+    standard: { id: 'standard', label: 'Standard', multiplier: 10 },
+    micro: { id: 'micro', label: 'Micro', multiplier: 0.1 }
+  };
+
+  var NBA_TEAMS = [
+    { id: 'ATL', city: 'Atlanta', name: 'Hawks', group: 'East' },
+    { id: 'BOS', city: 'Boston', name: 'Celtics', group: 'East' },
+    { id: 'BKN', city: 'Brooklyn', name: 'Nets', group: 'East' },
+    { id: 'CHA', city: 'Charlotte', name: 'Hornets', group: 'East' },
+    { id: 'CHI', city: 'Chicago', name: 'Bulls', group: 'East' },
+    { id: 'CLE', city: 'Cleveland', name: 'Cavaliers', group: 'East' },
+    { id: 'DET', city: 'Detroit', name: 'Pistons', group: 'East' },
+    { id: 'IND', city: 'Indiana', name: 'Pacers', group: 'East' },
+    { id: 'MIA', city: 'Miami', name: 'Heat', group: 'East' },
+    { id: 'MIL', city: 'Milwaukee', name: 'Bucks', group: 'East' },
+    { id: 'NYK', city: 'New York', name: 'Knicks', group: 'East' },
+    { id: 'ORL', city: 'Orlando', name: 'Magic', group: 'East' },
+    { id: 'PHI', city: 'Philadelphia', name: '76ers', group: 'East' },
+    { id: 'TOR', city: 'Toronto', name: 'Raptors', group: 'East' },
+    { id: 'WAS', city: 'Washington', name: 'Wizards', group: 'East' },
+    { id: 'DAL', city: 'Dallas', name: 'Mavericks', group: 'West' },
+    { id: 'DEN', city: 'Denver', name: 'Nuggets', group: 'West' },
+    { id: 'GSW', city: 'Golden State', name: 'Warriors', group: 'West' },
+    { id: 'HOU', city: 'Houston', name: 'Rockets', group: 'West' },
+    { id: 'LAC', city: 'LA', name: 'Clippers', group: 'West' },
+    { id: 'LAL', city: 'Los Angeles', name: 'Lakers', group: 'West' },
+    { id: 'MEM', city: 'Memphis', name: 'Grizzlies', group: 'West' },
+    { id: 'MIN', city: 'Minnesota', name: 'Timberwolves', group: 'West' },
+    { id: 'NOP', city: 'New Orleans', name: 'Pelicans', group: 'West' },
+    { id: 'OKC', city: 'Oklahoma City', name: 'Thunder', group: 'West' },
+    { id: 'PHX', city: 'Phoenix', name: 'Suns', group: 'West' },
+    { id: 'POR', city: 'Portland', name: 'Trail Blazers', group: 'West' },
+    { id: 'SAC', city: 'Sacramento', name: 'Kings', group: 'West' },
+    { id: 'SAS', city: 'San Antonio', name: 'Spurs', group: 'West' },
+    { id: 'UTA', city: 'Utah', name: 'Jazz', group: 'West' }
+  ];
+
+  /* Invented clubs for an invented league. None of these are real teams. */
+  var WOMENS_TEAMS = [
+    { id: 'LSK', city: 'Lakeshore', name: 'Kestrels' },
+    { id: 'PRL', city: 'Prairie', name: 'Lanterns' },
+    { id: 'HCA', city: 'Harbor City', name: 'Anchors' },
+    { id: 'GFF', city: 'Granite Falls', name: 'Foxes' },
+    { id: 'CVK', city: 'Copper Valley', name: 'Kites' },
+    { id: 'NGH', city: 'Northgate', name: 'Herons' },
+    { id: 'RBA', city: 'Riverbend', name: 'Arrows' },
+    { id: 'CRE', city: 'Cedar Ridge', name: 'Embers' }
+  ];
+
+  function mulberry32(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function makeGauss(rand) {
+    return function () {
+      var u = 0;
+      var v = 0;
+      while (u === 0) u = rand();
+      while (v === 0) v = rand();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    };
+  }
+
+  function round(n, places) {
+    var f = Math.pow(10, places);
+    var r = Math.round(n * f) / f;
+    return r === 0 ? 0 : r;
+  }
+
+  function clamp(n, lo, hi) {
+    return Math.min(hi, Math.max(lo, n));
+  }
+
+  function shuffle(list, rand) {
+    for (var i = list.length - 1; i > 0; i--) {
+      var j = Math.floor(rand() * (i + 1));
+      var tmp = list[i];
+      list[i] = list[j];
+      list[j] = tmp;
+    }
+    return list;
+  }
+
+  function scoreDrivers(line) {
+    var capped = clamp(line.margin, -MODEL.marginCap, MODEL.marginCap);
+    return [
+      { key: 'result', label: 'Result', value: line.win ? MODEL.resultPoints : -MODEL.resultPoints },
+      { key: 'margin', label: 'Point differential', value: round(capped * MODEL.marginPerPoint, 2) },
+      { key: 'shooting', label: 'Shooting', value: round((line.efg - MODEL.shootingBaseline) * MODEL.shootingPerPoint, 2) },
+      { key: 'turnovers', label: 'Turnovers', value: round((MODEL.turnoverBaseline - line.turnovers) * MODEL.turnoverPerUnit, 2) },
+      { key: 'rebounds', label: 'Rebounding', value: round(line.rebMargin * MODEL.reboundPerUnit, 2) }
+    ];
+  }
+
+  function buildLeague(cfg) {
+    var rand = mulberry32(cfg.seed);
+    var gauss = makeGauss(rand);
+    var perTeamMean = cfg.totalMean / 2;
+
+    var teams = cfg.teams.map(function (t) {
+      var strength = gauss() * 3;
+      return {
+        id: t.id,
+        city: t.city,
+        name: t.name,
+        full: t.city + ' ' + t.name,
+        group: t.group || '',
+        strength: strength,
+        levels: [round(MODEL.base + strength * 9 + gauss() * 14, 2)],
+        games: [],
+        wins: 0,
+        losses: 0,
+        rest: 1 + Math.floor(rand() * 3)
+      };
+    });
+
+    var byId = {};
+    teams.forEach(function (t) { byId[t.id] = t; });
+
+    function simulate(home, away) {
+      var expected = home.strength - away.strength + 2;
+      var margin = Math.round(expected + gauss() * 11);
+      if (margin === 0) margin = rand() < 0.5 ? 1 : -1;
+      var total = Math.round(cfg.totalMean + gauss() * cfg.totalSpread);
+      if ((total + margin) % 2 !== 0) total += 1;
+      var homePts = (total + margin) / 2;
+      var awayPts = (total - margin) / 2;
+      var reb = clamp(Math.round(gauss() * 5 + margin * 0.15), -16, 16);
+
+      function line(pts, sign) {
+        return {
+          efg: round(clamp(MODEL.shootingBaseline + (pts / perTeamMean - 1) * 33 + gauss() * 1.6, 38, 66), 1),
+          turnovers: clamp(Math.round(MODEL.turnoverBaseline + gauss() * 2.8 - sign * margin * 0.05), 6, 24),
+          rebMargin: sign * reb
+        };
+      }
+
+      return { homePts: homePts, awayPts: awayPts, home: line(homePts, 1), away: line(awayPts, -1) };
+    }
+
+    function record(team, opp, isHome, pts, oppPts, stat, session) {
+      var line = {
+        session: session,
+        teamId: team.id,
+        oppId: opp.id,
+        home: isHome,
+        pts: pts,
+        oppPts: oppPts,
+        win: pts > oppPts,
+        margin: pts - oppPts,
+        efg: stat.efg,
+        turnovers: stat.turnovers,
+        rebMargin: stat.rebMargin
+      };
+      line.drivers = scoreDrivers(line);
+      line.change = round(line.drivers.reduce(function (sum, d) { return sum + d.value; }, 0), 2);
+      line.before = team.levels[team.levels.length - 1];
+      line.after = round(line.before + line.change, 2);
+      line.pct = round((line.change / line.before) * 100, 2);
+      line.diverges = (line.win && line.change < 0) || (!line.win && line.change > 0);
+      return line;
+    }
+
+    var bySession = {};
+
+    for (var s = 1; s <= cfg.sessions; s++) {
+      var used = {};
+      var pairs = [];
+
+      (cfg.scripted || []).forEach(function (script) {
+        if (script.session !== s) return;
+        pairs.push({ home: byId[script.home], away: byId[script.away], script: script });
+        used[script.home] = true;
+        used[script.away] = true;
+      });
+
+      var gameCount = cfg.minGames + Math.floor(rand() * (cfg.maxGames - cfg.minGames + 1));
+      var open = Math.max(0, gameCount - pairs.length) * 2;
+      var pool = teams
+        .filter(function (t) { return !used[t.id]; })
+        .map(function (t) { return { team: t, priority: t.rest + rand() * 2 }; })
+        .sort(function (a, b) { return b.priority - a.priority; })
+        .slice(0, open)
+        .map(function (x) { return x.team; });
+      shuffle(pool, rand);
+      for (var i = 0; i + 1 < pool.length; i += 2) {
+        pairs.push({ home: pool[i], away: pool[i + 1] });
+      }
+
+      var lines = [];
+      var playing = {};
+      pairs.forEach(function (pair) {
+        var sim = pair.script
+          ? { homePts: pair.script.homePts, awayPts: pair.script.awayPts, home: pair.script.homeLine, away: pair.script.awayLine }
+          : simulate(pair.home, pair.away);
+        var homeLine = record(pair.home, pair.away, true, sim.homePts, sim.awayPts, sim.home, s);
+        var awayLine = record(pair.away, pair.home, false, sim.awayPts, sim.homePts, sim.away, s);
+        [[pair.home, homeLine], [pair.away, awayLine]].forEach(function (entry) {
+          var team = entry[0];
+          var line = entry[1];
+          team.games.push(line);
+          if (line.win) team.wins += 1; else team.losses += 1;
+          playing[team.id] = line;
+          lines.push(line);
+        });
+      });
+
+      teams.forEach(function (t) {
+        var line = playing[t.id];
+        t.levels.push(line ? line.after : t.levels[t.levels.length - 1]);
+        t.rest = line ? 1 : t.rest + 1;
+      });
+
+      bySession[s] = lines;
+    }
+
+    teams.forEach(function (t) {
+      t.level = t.levels[t.levels.length - 1];
+      t.start = t.levels[0];
+      t.windowChange = round(t.level - t.start, 2);
+      t.windowPct = round((t.windowChange / t.start) * 100, 2);
+      t.lastGame = t.games[t.games.length - 1] || null;
+      delete t.strength;
+      delete t.rest;
+    });
+
+    return {
+      name: cfg.name,
+      sessions: cfg.sessions,
+      teams: teams,
+      byId: byId,
+      linesFor: function (session) {
+        return (bySession[session] || []).slice();
+      },
+      movers: function (session) {
+        return this.linesFor(session).sort(function (a, b) { return b.pct - a.pct; });
+      },
+      divergences: function () {
+        var out = [];
+        for (var n = cfg.sessions; n >= 1; n--) {
+          (bySession[n] || []).forEach(function (line) {
+            if (line.diverges) out.push(line);
+          });
+        }
+        return out;
+      }
+    };
+  }
+
+  var nba = buildLeague({
+    name: 'NBA team index (example)',
+    teams: NBA_TEAMS,
+    seed: 2659,
+    sessions: 30,
+    minGames: 6,
+    maxGames: 8,
+    totalMean: 222,
+    totalSpread: 15,
+    scripted: [
+      {
+        session: 30,
+        home: 'CHI',
+        away: 'ORL',
+        homePts: 91,
+        awayPts: 88,
+        homeLine: { efg: 43.6, turnovers: 18, rebMargin: 6 },
+        awayLine: { efg: 43.0, turnovers: 17, rebMargin: -6 }
+      }
+    ]
+  });
+
+  var womens = buildLeague({
+    name: 'Example Women\'s Pro League',
+    teams: WOMENS_TEAMS,
+    seed: 1161,
+    sessions: 24,
+    minGames: 2,
+    maxGames: 3,
+    totalMean: 162,
+    totalSpread: 12
+  });
+
+  var nf2 = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var nf1 = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  function sign(n) {
+    return n > 0 ? '+' : n < 0 ? '-' : '';
+  }
+
+  var fmt = {
+    level: function (n) { return nf2.format(n); },
+    fixed1: function (n) { return nf1.format(n); },
+    points: function (n) { return sign(round(n, 2)) + nf2.format(Math.abs(n)); },
+    pct: function (n) { return sign(round(n, 2)) + nf2.format(Math.abs(n)) + '%'; },
+    usd: function (n) { return usd.format(n); },
+    signedUsd: function (n) {
+      var r = round(n, 2);
+      return sign(r) + usd.format(Math.abs(r));
+    },
+    score: function (line) { return line.pts + '-' + line.oppPts; },
+    direction: function (n) { return n > 0 ? 'up' : n < 0 ? 'down' : 'flat'; }
+  };
+
+  root.FSDemo = {
+    MODEL: MODEL,
+    CONTRACT: CONTRACT,
+    nba: nba,
+    womens: womens,
+    fmt: fmt,
+    round: round
+  };
+})(window);

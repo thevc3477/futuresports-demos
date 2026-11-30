@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Index Explainer Desk | FutureSports concept demos by Virginia Shipp</title>
+  <meta name="description" content="Pick an NBA team, see an example index level and chart, and read in plain English what moved it. Concept demo by Virginia Shipp. Example data only.">
+  <meta name="theme-color" content="#0d1014">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Index Explainer Desk | Concept demo by Virginia Shipp">
+  <meta property="og:description" content="Why a team can win while its index falls, shown on example data. Not an official FutureSports product.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="css/site.css">
+  <script>document.documentElement.className += ' js';</script>
+  <script src="js/data.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body data-page="explainer">
+<a class="skip" href="#main">Skip to content</a>
+<div class="top">
+  <div class="banner" role="note" aria-label="Example data notice">
+    <p>Concept demo. All numbers are example data, not real FSPI data.</p>
+  </div>
+  <header class="site-header on-dark">
+    <div class="wrap nav-row">
+      <a class="mark" href="index.html" aria-label="Home. Virginia Shipp concept demos">
+        <span class="mark-badge" aria-hidden="true">VS</span>
+        <span class="mark-text">
+          <span class="mark-name">Virginia Shipp</span>
+          <span class="mark-sub">Concept demos</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        Menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="explainer.html" aria-current="page">Desk</a></li>
+          <li><a href="movers.html">Movers</a></li>
+          <li><a href="womens.html">Women's</a></li>
+          <li><a href="retail.html">Retail</a></li>
+          <li><a href="firms.html">Firms</a></li>
+          <li><a href="partners.html">Partners</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+</div>
+
+<main id="main">
+  <section class="page-head on-dark">
+    <div class="wrap head-grid">
+      <div>
+        <p class="eyebrow"><span class="num">01</span> Education</p>
+        <h1>Index Explainer Desk</h1>
+        <p class="lede">Pick an NBA team. See an example index level, the chart behind it, and a plain-English read on what moved it.</p>
+      </div>
+      <aside class="why">
+        <h2 class="why-label">Why this helps FutureSports</h2>
+        <p>People trade what they can explain. The first question from a new trader is always the same: my team won, so why did the index fall? This desk answers it on one screen.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section flush-top" id="desk" aria-label="Explainer desk">
+    <div class="wrap">
+      <div class="controls">
+        <div class="field">
+          <label for="team-select">Pick an NBA team</label>
+          <select id="team-select"></select>
+        </div>
+        <button class="btn btn-ghost" type="button" id="show-divergence">Show a win where the index fell</button>
+      </div>
+      <noscript><p class="callout">This demo draws its example numbers and charts with JavaScript. Turn it on to use the desk.</p></noscript>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">Example index level</div>
+          <div class="stat-value big" id="desk-level"></div>
+          <div class="stat-sub"><strong id="desk-team"></strong>. <span id="desk-level-sub"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Last game move</div>
+          <div class="stat-value" id="desk-last"></div>
+          <div class="stat-sub" id="desk-last-sub"></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">30-session change</div>
+          <div class="stat-value" id="desk-window"></div>
+          <div class="stat-sub" id="desk-window-sub"></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Example record</div>
+          <div class="stat-value" id="desk-record"></div>
+          <div class="stat-sub" id="desk-record-sub"></div>
+        </div>
+      </div>
+
+      <div class="desk-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title" id="desk-chart-title">Example index over 30 sessions</h2>
+            <span class="tag tag-example">Example data</span>
+          </div>
+          <div class="chart" id="desk-chart"></div>
+          <ul class="legend" aria-label="Chart legend">
+            <li><span class="swatch win" aria-hidden="true"></span>Filled dot: win</li>
+            <li><span class="swatch loss" aria-hidden="true"></span>Hollow dot: loss</li>
+            <li><span class="swatch s-up" aria-hidden="true"></span>Green: index rose</li>
+            <li><span class="swatch s-down" aria-hidden="true"></span>Red: index fell</li>
+            <li><span class="swatch ring" aria-hidden="true"></span>Ring: score and index disagreed</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Last six example games</h2>
+          </div>
+          <ul class="games" id="desk-games"></ul>
+          <p class="note mt-sm">Pick a game to see what moved the index. Dots on the chart work too.</p>
+        </div>
+      </div>
+
+      <div class="panel breakdown">
+        <div>
+          <p class="kicker">What moved it</p>
+          <span class="flag" id="desk-flag" hidden></span>
+          <h2 class="breakdown-title" id="desk-breakdown-title"></h2>
+          <p class="breakdown-move" id="desk-move"></p>
+          <div class="prose" id="desk-explain" aria-live="polite"></div>
+        </div>
+        <div>
+          <div class="panel-head">
+            <h3 class="panel-title">Example drivers, in index points</h3>
+            <span class="tag tag-example">Example model</span>
+          </div>
+          <div class="drivers" id="desk-drivers"></div>
+          <p class="note mt-sm">These drivers and weights are invented for this demo. They are not the FSPI methodology.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint" aria-labelledby="idea-title">
+    <div class="wrap">
+      <div class="split">
+        <header class="section-head">
+          <p class="kicker">The idea</p>
+          <h2 id="idea-title">A performance index, not a moneyline</h2>
+        </header>
+        <div class="prose">
+          <p>A moneyline asks one question: who won? A performance index asks how the team played. The result counts. So do the margin, the shooting, the turnovers, and the boards.</p>
+          <p>Most nights the two agree. Some nights they do not. A team can win an ugly game and see its index slip. A team can lose a strong game on the road and see its index hold up.</p>
+          <p>That is the product working as designed. It needs a clear explanation the morning after, because that is when a new trader decides whether to trust it.</p>
+        </div>
+      </div>
+
+      <div class="panel-head gap-top">
+        <h3 class="panel-title">The example model behind this demo</h3>
+        <span class="tag tag-example">Invented weights</span>
+      </div>
+      <div class="model-grid">
+        <div class="model-item">
+          <h3>Result</h3>
+          <p class="model-weight">+3.00 or -3.00</p>
+          <p>A win adds three index points. A loss takes three away.</p>
+        </div>
+        <div class="model-item">
+          <h3>Point differential</h3>
+          <p class="model-weight">0.15 per point</p>
+          <p>Each point of final margin, capped at 20 points either way.</p>
+        </div>
+        <div class="model-item">
+          <h3>Shooting</h3>
+          <p class="model-weight">0.70 per percentage point</p>
+          <p>Shooting efficiency above or below a 52.0% example baseline.</p>
+        </div>
+        <div class="model-item">
+          <h3>Turnovers</h3>
+          <p class="model-weight">0.50 per turnover</p>
+          <p>Each turnover fewer or more than an example baseline of 14.</p>
+        </div>
+        <div class="model-item">
+          <h3>Rebounding</h3>
+          <p class="model-weight">0.20 per rebound</p>
+          <p>Each rebound of margin over, or under, the opponent.</p>
+        </div>
+      </div>
+      <p class="note mt-sm">I made up these five drivers and their weights so the idea is easy to see. FutureSports publishes the real FSPI methodology. This demo does not copy it or try to approximate it.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="board-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Disagreement board</p>
+        <h2 id="board-title">When the score and the index disagree</h2>
+        <p class="section-intro">The most recent example games where a team won and its index fell, or lost and its index rose. These are the games a desk gets asked about.</p>
+      </header>
+      <div class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title">Recent example sessions</h3>
+          <span class="tag tag-example">Example data</span>
+        </div>
+        <div class="table-scroll">
+          <table class="table stack-sm">
+            <thead>
+              <tr>
+                <th scope="col">Session</th>
+                <th scope="col">Team</th>
+                <th scope="col">Result</th>
+                <th scope="col" class="num">Index move</th>
+                <th scope="col">Drivers that outweighed the result</th>
+                <th scope="col" class="right"><span class="sr-only">Open on the desk</span></th>
+              </tr>
+            </thead>
+            <tbody id="board-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint" aria-labelledby="future-title">
+    <div class="wrap split">
+      <header class="section-head">
+        <p class="kicker">The contract</p>
+        <h2 id="future-title">How a future on the index works</h2>
+        <p class="section-intro">The short version, using the two sizes CME has announced.</p>
+      </header>
+      <div class="stack-lg">
+        <div class="prose">
+          <p>An index future is a contract whose value follows the index. Buy it if you think the index will rise. Sell it if you think it will fall. You are not buying a team, and you are not betting on one game.</p>
+          <p>CME has announced two sizes for NBA team index futures. The standard contract is $10 times the index. The micro contract is $0.10 times the index. Monthly and weekly contracts are set to launch on December 15, 2026, pending regulatory review, and will trade through brokerage firms.</p>
+        </div>
+
+        <div class="panel panel-dark on-dark">
+          <div class="panel-head">
+            <h3 class="panel-title">Contract value at the example level of <span class="num" id="fx-level"></span> for <span id="fx-team"></span></h3>
+            <span class="tag tag-illus">Illustrative math</span>
+          </div>
+          <div class="math">
+            <div>
+              <div class="math-label">One standard contract</div>
+              <div class="math-value" id="fx-std"></div>
+              <div class="math-sub" id="fx-std-sub"></div>
+            </div>
+            <div>
+              <div class="math-label">One micro contract</div>
+              <div class="math-value" id="fx-micro"></div>
+              <div class="math-sub" id="fx-micro-sub"></div>
+            </div>
+          </div>
+          <ul class="list mt-xs">
+            <li>A 5-point rise in the index is worth $50.00 on one standard contract and $0.50 on one micro contract.</li>
+            <li>A 5-point fall costs a buyer the same amounts. A seller gains them.</li>
+          </ul>
+          <p class="note mt-md">Illustrative math on example numbers. It leaves out fees, commissions, and margin. Final contract terms come from CME and may differ. The December 15, 2026 launch is pending regulatory review.</p>
+        </div>
+
+        <p><a class="btn" href="retail.html#calculator">Try the P&amp;L calculator</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer on-dark">
+  <div class="wrap footer-row">
+    <div>
+      <p class="footer-line">Built by Virginia Shipp as a concept portfolio for FutureSports. Example data only.</p>
+      <p class="footer-fine">Not affiliated with or endorsed by FutureSports, CME Group, or the NBA. Nothing here is financial advice. Contact: <a href="mailto:virginiashipp21@gmail.com">virginiashipp21@gmail.com</a></p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="footer-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="explainer.html">Desk</a></li>
+        <li><a href="movers.html">Movers</a></li>
+        <li><a href="womens.html">Women's</a></li>
+        <li><a href="retail.html">Retail</a></li>
+        <li><a href="firms.html">Firms</a></li>
+        <li><a href="partners.html">Partners</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ETF &amp; Media Partner Kit | FutureSports concept demos by Virginia Shipp</title>
+  <meta name="description" content="A partner kit concept for ETF issuers and media: use cases, an embeddable index widget mockup on example data, talking points, and co-marketing ideas. Not an official FutureSports product.">
+  <meta name="theme-color" content="#0d1014">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ETF &amp; Media Partner Kit | Concept demo by Virginia Shipp">
+  <meta property="og:description" content="Use cases, a widget mockup on example data, and co-marketing ideas. Not an official FutureSports product.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="css/site.css">
+  <script>document.documentElement.className += ' js';</script>
+  <script src="js/data.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body data-page="partners">
+<a class="skip" href="#main">Skip to content</a>
+<div class="top">
+  <div class="banner" role="note" aria-label="Example data notice">
+    <p>Concept demo. All numbers are example data, not real FSPI data.</p>
+  </div>
+  <header class="site-header on-dark">
+    <div class="wrap nav-row">
+      <a class="mark" href="index.html" aria-label="Home. Virginia Shipp concept demos">
+        <span class="mark-badge" aria-hidden="true">VS</span>
+        <span class="mark-text">
+          <span class="mark-name">Virginia Shipp</span>
+          <span class="mark-sub">Concept demos</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        Menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="explainer.html">Desk</a></li>
+          <li><a href="movers.html">Movers</a></li>
+          <li><a href="womens.html">Women's</a></li>
+          <li><a href="retail.html">Retail</a></li>
+          <li><a href="firms.html">Firms</a></li>
+          <li><a href="partners.html" aria-current="page">Partners</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+</div>
+
+<main id="main">
+  <section class="page-head on-dark">
+    <div class="wrap head-grid">
+      <div>
+        <p class="eyebrow"><span class="num">06</span> Distribution</p>
+        <h1>ETF &amp; Media Partner Kit</h1>
+        <p class="lede">What issuers and media would need to show the indexes clearly, and the same way every time. Use cases, a widget, talking points, and co-marketing ideas.</p>
+      </div>
+      <aside class="why">
+        <h2 class="why-label">Why this helps FutureSports</h2>
+        <p>ETF issuers have filed funds built on the indexes, and media partners decide whether fans ever see them. A ready kit makes it easy for both to put the indexes in front of their own audiences, correctly.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section flush-top" aria-labelledby="use-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Use cases</p>
+        <h2 id="use-title">Two partners, two jobs</h2>
+        <p class="section-intro">Both need the same thing: a simple, consistent way to show what a team index is and how it moved.</p>
+      </header>
+      <div class="grid-2">
+        <div class="panel">
+          <span class="tag tag-kind">ETF issuers</span>
+          <h3 class="mt-sm">Explain the thing the fund follows</h3>
+          <ul class="list mt-md">
+            <li><strong>Fund pages.</strong> Show the index next to the fund, with one line on what it measures.</li>
+            <li><strong>Investor education.</strong> A short guide to how a team index moves, including the win-but-fell case.</li>
+            <li><strong>Fact sheets and decks.</strong> Approved charts and wording, so every issuer describes the index the same way.</li>
+            <li><strong>Sales conversations.</strong> Straight answers to the first five questions an advisor will ask.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <span class="tag tag-kind">Media</span>
+          <h3 class="mt-sm">Give the index a place in the coverage</h3>
+          <ul class="list mt-md">
+            <li><strong>Game recaps.</strong> One line on how the index moved, and why.</li>
+            <li><strong>Team pages.</strong> A small index widget next to standings and stats.</li>
+            <li><strong>Business of sports.</strong> Ready charts for stories about teams as assets.</li>
+            <li><strong>Broadcast and social.</strong> A nightly movers graphic. See the <a href="movers.html">Movers demo</a>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint" aria-labelledby="widget-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Widget mockup</p>
+        <h2 id="widget-title">An embeddable team index widget</h2>
+        <p class="section-intro">Pick a team and a theme. The widget and the embed snippet update together. Everything runs on example data inside this page.</p>
+      </header>
+
+      <div class="widget-lab">
+        <div class="stack">
+          <div class="field">
+            <label for="w-team">Team</label>
+            <select id="w-team"></select>
+          </div>
+          <div class="field">
+            <label for="w-theme">Theme</label>
+            <select id="w-theme">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </div>
+          <div class="widget-stage">
+            <div class="iw" id="widget-live" aria-live="polite"></div>
+          </div>
+          <noscript><p class="callout">The widget mockup needs JavaScript.</p></noscript>
+        </div>
+
+        <div class="stack">
+          <div class="panel-head">
+            <h3 class="panel-title">Embed snippet</h3>
+            <span class="tag tag-illus">Illustrative</span>
+          </div>
+          <pre class="snippet" tabindex="0" aria-label="Illustrative embed snippet"><code id="embed-code"></code></pre>
+          <p class="note">This snippet shows the shape of an embed. The script file does not exist, and nothing on this page calls a real API or loads real index data.</p>
+          <div class="callout">
+            <strong>What a real version would need</strong>
+            <p>A data license and written approval from FutureSports for each placement. I would expect it to show official index levels only, on whatever delay and terms FutureSports sets. This mockup uses invented numbers for that reason.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-head gap-top">
+        <h3 class="panel-title">Where it could sit</h3>
+        <span class="tag tag-example">Mock placements</span>
+      </div>
+      <div class="grid-2">
+        <div class="mock-page">
+          <div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mock-url">example-fund.test/funds/team-index</span></div>
+          <div class="mock-body">
+            <p class="mock-kicker">Invented fund page</p>
+            <p class="mock-title">Example Team Index Fund</p>
+            <div class="mock-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="iw" data-team="BOS" data-theme="light"></div>
+          </div>
+        </div>
+        <div class="mock-page">
+          <div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mock-url">example-sports-daily.test/recap</span></div>
+          <div class="mock-body">
+            <p class="mock-kicker">Invented game recap</p>
+            <p class="mock-title">Chicago wins ugly, and its index slips anyway</p>
+            <div class="mock-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="iw" data-team="CHI" data-theme="dark"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="say-title">
+    <div class="wrap split">
+      <header class="section-head">
+        <p class="kicker">Talking points</p>
+        <h2 id="say-title">Say this, skip that</h2>
+        <p class="section-intro">A short style guide so issuers and media describe the indexes the same way.</p>
+      </header>
+      <div class="panel">
+        <div class="table-scroll">
+          <table class="table say-table stack-sm">
+            <thead>
+              <tr>
+                <th scope="col">Say</th>
+                <th scope="col">Skip</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="say-yes">A team performance index.</td>
+                <td class="say-no">Odds, or a bet on tonight's game.</td>
+              </tr>
+              <tr>
+                <td class="say-yes">The index moves with how a team plays.</td>
+                <td class="say-no">The index goes up when a team wins.</td>
+              </tr>
+              <tr>
+                <td class="say-yes">Set to launch December 15, 2026, pending regulatory review.</td>
+                <td class="say-no">Launching December 15, with no caveat.</td>
+              </tr>
+              <tr>
+                <td class="say-yes">Futures on the indexes trade at CME, through brokerage firms.</td>
+                <td class="say-no">Trade your team on our site.</td>
+              </tr>
+              <tr>
+                <td class="say-yes">Two sizes: $10 standard and $0.10 micro.</td>
+                <td class="say-no">Contract details that CME has not published.</td>
+              </tr>
+              <tr>
+                <td class="say-yes">A new market. Liquidity is still developing.</td>
+                <td class="say-no">Claims about volume or easy trading.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note mt-sm">A real guide would be reviewed by FutureSports, CME, and each partner's compliance team before use.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint" aria-labelledby="co-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Co-marketing</p>
+        <h2 id="co-title">Ideas to run with partners</h2>
+        <p class="section-intro">Small, repeatable formats. Each one borrows a partner's audience and gives something useful back.</p>
+      </header>
+      <div class="grid-3">
+        <div class="idea">
+          <span class="tag tag-kind">Media</span>
+          <h3>Index of the week</h3>
+          <p>A recurring segment with one chart and one sentence on why a team's index moved.</p>
+        </div>
+        <div class="idea">
+          <span class="tag tag-kind">Media</span>
+          <h3>Launch-week explainer series</h3>
+          <p>Three short pieces with a media partner: what it is, how it moves, how it trades.</p>
+        </div>
+        <div class="idea">
+          <span class="tag tag-kind">Issuers</span>
+          <h3>How a team index works</h3>
+          <p>A joint webinar for advisors, with the issuer on the fund and FutureSports on the index.</p>
+        </div>
+        <div class="idea">
+          <span class="tag tag-kind">Issuers</span>
+          <h3>Shared chart pack</h3>
+          <p>A set of approved chart styles and captions that every issuer can drop into a deck.</p>
+        </div>
+        <div class="idea">
+          <span class="tag tag-kind">Both</span>
+          <h3>One glossary, used everywhere</h3>
+          <p>The same twelve definitions on partner sites, so fans meet the same words wherever they look.</p>
+        </div>
+        <div class="idea">
+          <span class="tag tag-kind">Both</span>
+          <h3>Partner movers card</h3>
+          <p>The daily movers card with a partner's name on it, posted from their account.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta on-dark">
+        <div>
+          <h2 id="cta-title">Talk to me about this kit</h2>
+          <p>I would like to hear what partners are asking for today, and show how I would build the first version with the team.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-volt" href="mailto:virginiashipp21@gmail.com?subject=ETF%20and%20media%20partner%20kit%20concept">Email Virginia</a>
+          <p class="note">This email goes to me, Virginia Shipp. This page is my concept, not a FutureSports sales form.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer on-dark">
+  <div class="wrap footer-row">
+    <div>
+      <p class="footer-line">Built by Virginia Shipp as a concept portfolio for FutureSports. Example data only.</p>
+      <p class="footer-fine">Not affiliated with or endorsed by FutureSports, CME Group, or the NBA. Nothing here is financial advice. Contact: <a href="mailto:virginiashipp21@gmail.com">virginiashipp21@gmail.com</a></p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="footer-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="explainer.html">Desk</a></li>
+        <li><a href="movers.html">Movers</a></li>
+        <li><a href="womens.html">Women's</a></li>
+        <li><a href="retail.html">Retail</a></li>
+        <li><a href="firms.html">Firms</a></li>
+        <li><a href="partners.html">Partners</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

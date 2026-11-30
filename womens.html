@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Women's Sports Index Concept | FutureSports concept demos by Virginia Shipp</title>
+  <meta name="description" content="A mock team performance index for an invented women's league, with a methodology sketch and example chart. A candidate's idea, not an announced product. Example data only.">
+  <meta name="theme-color" content="#0d1014">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Women's Sports Index Concept | Concept demo by Virginia Shipp">
+  <meta property="og:description" content="A sketch of a women's sports index line with invented teams and numbers. Not announced by FutureSports.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="css/site.css">
+  <script>document.documentElement.className += ' js';</script>
+  <script src="js/data.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body data-page="womens">
+<a class="skip" href="#main">Skip to content</a>
+<div class="top">
+  <div class="banner" role="note" aria-label="Example data notice">
+    <p>Concept demo. All numbers are example data, not real FSPI data.</p>
+  </div>
+  <header class="site-header on-dark">
+    <div class="wrap nav-row">
+      <a class="mark" href="index.html" aria-label="Home. Virginia Shipp concept demos">
+        <span class="mark-badge" aria-hidden="true">VS</span>
+        <span class="mark-text">
+          <span class="mark-name">Virginia Shipp</span>
+          <span class="mark-sub">Concept demos</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        Menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="explainer.html">Desk</a></li>
+          <li><a href="movers.html">Movers</a></li>
+          <li><a href="womens.html" aria-current="page">Women's</a></li>
+          <li><a href="retail.html">Retail</a></li>
+          <li><a href="firms.html">Firms</a></li>
+          <li><a href="partners.html">Partners</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+</div>
+
+<main id="main">
+  <section class="page-head on-dark">
+    <div class="wrap head-grid">
+      <div>
+        <p class="eyebrow"><span class="num">03</span> Distribution, future product line</p>
+        <h1>Women's Sports Index Concept</h1>
+        <p class="lede">A sketch of what a team performance index could look like for a women's league. Invented league, invented teams, invented numbers.</p>
+      </div>
+      <aside class="why">
+        <h2 class="why-label">Why this could help FutureSports</h2>
+        <p>Women's sports brings a growing audience and a different set of sponsors and media partners. An index line here could reach people the current products do not, once the NBA launch has its footing.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section flush-top" aria-labelledby="mock-title">
+    <div class="wrap">
+      <div class="callout callout-volt">
+        <strong>FutureSports has not announced a women's sports index.</strong>
+        <p>This page is my idea, as a candidate. It is a conversation I would want to have with the team, not a product plan. The league and its eight teams do not exist.</p>
+      </div>
+
+      <header class="section-head gap-top">
+        <p class="kicker">Mock index</p>
+        <h2 id="mock-title">Example Women's Pro League</h2>
+        <p class="section-intro">Eight invented teams over 24 example sessions. Pick a team to compare it with the rest of the league.</p>
+      </header>
+      <noscript><p class="callout">This demo draws its example numbers and chart with JavaScript. Turn it on to see the mock index.</p></noscript>
+
+      <div class="league-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h3 class="panel-title">Example index board</h3>
+            <span class="tag tag-example">Example data</span>
+          </div>
+          <div class="table-scroll">
+            <table class="table league-table">
+              <thead>
+                <tr>
+                  <th scope="col" class="num">#</th>
+                  <th scope="col">Team</th>
+                  <th scope="col" class="num">Level</th>
+                  <th scope="col" class="num">Last game</th>
+                  <th scope="col" class="num">24 sessions</th>
+                </tr>
+              </thead>
+              <tbody id="w-table-body"></tbody>
+            </table>
+          </div>
+          <p class="note mt-sm">Example base level: 1,000. Team names are made up and do not refer to real clubs.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3 class="panel-title" id="w-chart-title">Example index against the league</h3>
+            <span class="tag tag-example">Example data</span>
+          </div>
+          <div class="chart" id="w-chart"></div>
+          <ul class="legend" aria-label="Chart legend">
+            <li><span class="swatch win" aria-hidden="true"></span>Filled dot: win</li>
+            <li><span class="swatch loss" aria-hidden="true"></span>Hollow dot: loss</li>
+            <li><span class="swatch s-up" aria-hidden="true"></span>Green: index rose</li>
+            <li><span class="swatch s-down" aria-hidden="true"></span>Red: index fell</li>
+            <li><span class="swatch line" aria-hidden="true"></span>Dashed line: example base of 1,000</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel breakdown">
+        <div>
+          <p class="kicker">Latest example game</p>
+          <span class="flag" id="w-flag" hidden></span>
+          <h3 class="breakdown-title" id="w-breakdown-title"></h3>
+          <p class="breakdown-move" id="w-move"></p>
+          <div class="prose" id="w-explain" aria-live="polite"></div>
+        </div>
+        <div>
+          <div class="panel-head">
+            <h3 class="panel-title">Example drivers, in index points</h3>
+            <span class="tag tag-example">Example model</span>
+          </div>
+          <div class="drivers" id="w-drivers"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint" aria-labelledby="method-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Methodology sketch</p>
+        <h2 id="method-title">What could drive it, and what needs a different answer</h2>
+        <p class="section-intro">The mock index uses the same five example drivers as the Explainer Desk. They are placeholders I invented. They are not FSPI's formula, and a real methodology would be FutureSports' to design and govern.</p>
+      </header>
+
+      <div class="model-grid">
+        <div class="model-item">
+          <h3>Result</h3>
+          <p class="model-weight">+3.00 or -3.00</p>
+          <p>A win adds index points. A loss takes them away.</p>
+        </div>
+        <div class="model-item">
+          <h3>Point differential</h3>
+          <p class="model-weight">0.15 per point</p>
+          <p>How decisive the result was, with a cap.</p>
+        </div>
+        <div class="model-item">
+          <h3>Shooting</h3>
+          <p class="model-weight">0.70 per percentage point</p>
+          <p>Shooting efficiency against an example baseline.</p>
+        </div>
+        <div class="model-item">
+          <h3>Turnovers</h3>
+          <p class="model-weight">0.50 per turnover</p>
+          <p>Ball security against an example baseline.</p>
+        </div>
+        <div class="model-item">
+          <h3>Rebounding</h3>
+          <p class="model-weight">0.20 per rebound</p>
+          <p>Rebound margin over the opponent.</p>
+        </div>
+      </div>
+
+      <div class="grid-3 gap-top">
+        <div class="idea">
+          <span class="tag tag-confirm">Open question</span>
+          <h3>Shorter seasons</h3>
+          <p>Fewer games means each one moves the index more. Weights that suit an 82-game season would need tuning.</p>
+        </div>
+        <div class="idea">
+          <span class="tag tag-confirm">Open question</span>
+          <h3>Long offseasons</h3>
+          <p>The index needs a clear rule for the months with no games, and for what a contract would track in that stretch.</p>
+        </div>
+        <div class="idea">
+          <span class="tag tag-confirm">Open question</span>
+          <h3>Expansion teams</h3>
+          <p>New teams arrive with no history. They need a starting level and a fair ramp.</p>
+        </div>
+        <div class="idea">
+          <span class="tag tag-confirm">Open question</span>
+          <h3>Player availability</h3>
+          <p>National team duty and overseas play can change a roster mid-season. The rules should say how that is handled.</p>
+        </div>
+        <div class="idea">
+          <span class="tag tag-confirm">Open question</span>
+          <h3>Data coverage</h3>
+          <p>Stat feeds vary by league. An index can only use what is published reliably and licensed properly.</p>
+        </div>
+        <div class="idea">
+          <span class="tag tag-confirm">Open question</span>
+          <h3>League rights</h3>
+          <p>The NBA deal is exclusive. A women's line would start with the same kind of league conversation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="who-title">
+    <div class="wrap split">
+      <header class="section-head">
+        <p class="kicker">Audience and partners</p>
+        <h2 id="who-title">Who it could reach</h2>
+        <p class="section-intro">The pitch is distribution. A new audience, and partners who are not in the room today.</p>
+      </header>
+      <dl class="about-list">
+        <div>
+          <dt>Fans</dt>
+          <dd>Women's sports fans follow teams closely and show up for new ways to engage. An index gives them a running read on how their team is playing.</dd>
+        </div>
+        <div>
+          <dt>Sponsors</dt>
+          <dd>Brands in women's sports want a clear performance story for the teams they back. A public index is a simple one to point to.</dd>
+        </div>
+        <div>
+          <dt>Media</dt>
+          <dd>Outlets that cover the business of women's sports need fresh data and charts. A team index gives them both.</dd>
+        </div>
+        <div>
+          <dt>Leagues and teams</dt>
+          <dd>A licensed index is a new data partnership, and a new way for a league to be part of financial media coverage.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section tint" aria-labelledby="bring-title">
+    <div class="wrap split">
+      <header class="section-head">
+        <p class="kicker">Next steps</p>
+        <h2 id="bring-title">How I would explore it with the team</h2>
+        <p class="section-intro">After the NBA launch, not instead of it.</p>
+      </header>
+      <div class="stack-lg">
+        <div class="prose">
+          <p>I am a technical advisor at Rise Data, a women's sports data company. I built a model there that measures the return on sponsorships and activations for brands in women's sports, and I have built introductions and partnerships across the space. I know who would take the first call and what they would ask.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Listen first</h3>
+            <p>Ten conversations with league, team, sponsor, and media contacts. What would they use, and what would worry them?</p>
+          </li>
+          <li>
+            <h3>Test on paper</h3>
+            <p>With FutureSports' index team, run a private test on properly licensed historical stats. No public numbers.</p>
+          </li>
+          <li>
+            <h3>Decide together</h3>
+            <p>Bring back a short memo: demand, data, governance, and a clear yes, no, or not yet.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer on-dark">
+  <div class="wrap footer-row">
+    <div>
+      <p class="footer-line">Built by Virginia Shipp as a concept portfolio for FutureSports. Example data only.</p>
+      <p class="footer-fine">Not affiliated with or endorsed by FutureSports, CME Group, or the NBA. Nothing here is financial advice. Contact: <a href="mailto:virginiashipp21@gmail.com">virginiashipp21@gmail.com</a></p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="footer-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="explainer.html">Desk</a></li>
+        <li><a href="movers.html">Movers</a></li>
+        <li><a href="womens.html">Women's</a></li>
+        <li><a href="retail.html">Retail</a></li>
+        <li><a href="firms.html">Firms</a></li>
+        <li><a href="partners.html">Partners</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
