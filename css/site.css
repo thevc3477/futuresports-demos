@@ -1638,6 +1638,18 @@ input[type="checkbox"] {
   border-left: 0;
 }
 
+.model-grid.is-six {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.model-grid.is-six .model-item:nth-child(3n + 1) {
+  border-left: 0;
+}
+
+.model-grid.is-six .model-item:nth-child(n + 4) {
+  border-top: 1px solid var(--line);
+}
+
 .model-item h3 {
   font-family: var(--font-body);
   font-stretch: 100%;
@@ -3261,7 +3273,8 @@ input[type="checkbox"] {
   .grid-4,
   .facts,
   .risk-grid,
-  .model-grid {
+  .model-grid,
+  .model-grid.is-six {
     grid-template-columns: minmax(0, 1fr);
   }
 

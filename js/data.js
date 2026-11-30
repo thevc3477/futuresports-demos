@@ -1,19 +1,20 @@
 /*
   Example data for the concept demos.
 
-  Every number in this file is invented. The games, scores, stat lines, index
-  levels, and moves are generated in the browser from a fixed seed, so each
-  visit shows the same figures. Nothing is fetched. Nothing here comes from
-  FutureSports, CME Group, or any league.
+  Every index level, score, and move in this file is invented. The figures are
+  generated in the browser from a fixed seed. Nothing is fetched.
 
-  The scoring model below is made up to show the idea of a performance index.
-  It is not the FSPI methodology and does not try to approximate it.
+  The example base of 7,500 is the seasonal reset CME describes for these
+  indexes. It is not a copied FSPI level. NHL driver categories follow CME's
+  public description (goals, saves, and takeaways add; goals allowed,
+  giveaways, and penalties subtract). The weights are an example so the idea
+  is visible. They are not the official formula.
 */
 (function (root) {
   'use strict';
 
   var MODEL = {
-    base: 1000,
+    base: 7500,
     resultPoints: 3,
     marginPerPoint: 0.15,
     marginCap: 20,
@@ -96,6 +97,42 @@
     { id: 'SFG', city: 'San Francisco', name: 'Giants', group: 'NL West' }
   ];
 
+  /* All 32 NHL clubs. Index levels are invented. They are not FSPI values. */
+  var NHL_TEAMS = [
+    { id: 'BOS', city: 'Boston', name: 'Bruins', group: 'Atlantic' },
+    { id: 'BUF', city: 'Buffalo', name: 'Sabres', group: 'Atlantic' },
+    { id: 'DET', city: 'Detroit', name: 'Red Wings', group: 'Atlantic' },
+    { id: 'FLA', city: 'Florida', name: 'Panthers', group: 'Atlantic' },
+    { id: 'MTL', city: 'Montreal', name: 'Canadiens', group: 'Atlantic' },
+    { id: 'OTT', city: 'Ottawa', name: 'Senators', group: 'Atlantic' },
+    { id: 'TBL', city: 'Tampa Bay', name: 'Lightning', group: 'Atlantic' },
+    { id: 'TOR', city: 'Toronto', name: 'Maple Leafs', group: 'Atlantic' },
+    { id: 'CAR', city: 'Carolina', name: 'Hurricanes', group: 'Metropolitan' },
+    { id: 'CBJ', city: 'Columbus', name: 'Blue Jackets', group: 'Metropolitan' },
+    { id: 'NJD', city: 'New Jersey', name: 'Devils', group: 'Metropolitan' },
+    { id: 'NYI', city: 'New York', name: 'Islanders', group: 'Metropolitan' },
+    { id: 'NYR', city: 'New York', name: 'Rangers', group: 'Metropolitan' },
+    { id: 'PHI', city: 'Philadelphia', name: 'Flyers', group: 'Metropolitan' },
+    { id: 'PIT', city: 'Pittsburgh', name: 'Penguins', group: 'Metropolitan' },
+    { id: 'WSH', city: 'Washington', name: 'Capitals', group: 'Metropolitan' },
+    { id: 'CHI', city: 'Chicago', name: 'Blackhawks', group: 'Central' },
+    { id: 'COL', city: 'Colorado', name: 'Avalanche', group: 'Central' },
+    { id: 'DAL', city: 'Dallas', name: 'Stars', group: 'Central' },
+    { id: 'MIN', city: 'Minnesota', name: 'Wild', group: 'Central' },
+    { id: 'NSH', city: 'Nashville', name: 'Predators', group: 'Central' },
+    { id: 'STL', city: 'St. Louis', name: 'Blues', group: 'Central' },
+    { id: 'UTA', city: 'Utah', name: 'Mammoth', group: 'Central' },
+    { id: 'WPG', city: 'Winnipeg', name: 'Jets', group: 'Central' },
+    { id: 'ANA', city: 'Anaheim', name: 'Ducks', group: 'Pacific' },
+    { id: 'CGY', city: 'Calgary', name: 'Flames', group: 'Pacific' },
+    { id: 'EDM', city: 'Edmonton', name: 'Oilers', group: 'Pacific' },
+    { id: 'LAK', city: 'Los Angeles', name: 'Kings', group: 'Pacific' },
+    { id: 'SJS', city: 'San Jose', name: 'Sharks', group: 'Pacific' },
+    { id: 'SEA', city: 'Seattle', name: 'Kraken', group: 'Pacific' },
+    { id: 'VAN', city: 'Vancouver', name: 'Canucks', group: 'Pacific' },
+    { id: 'VGK', city: 'Vegas', name: 'Golden Knights', group: 'Pacific' }
+  ];
+
   /* Invented people. None of these are real athletes. */
   var ATHLETES = [
     { id: 'ELL', name: 'Mara Ellison', role: 'Guard' },
@@ -165,6 +202,16 @@
   }
 
   function scoreDrivers(line, sport) {
+    if (sport === 'hockey') {
+      return [
+        { key: 'goals', label: 'Goals', value: round(line.pts * 2, 2) },
+        { key: 'saves', label: 'Saves', value: round(line.saves * 0.15, 2) },
+        { key: 'takeaways', label: 'Takeaways', value: round(line.takeaways * 0.4, 2) },
+        { key: 'goalsAgainst', label: 'Goals allowed', value: round(-line.oppPts * 1.6, 2) },
+        { key: 'giveaways', label: 'Giveaways', value: round(-line.giveaways * 0.35, 2) },
+        { key: 'penalties', label: 'Penalties', value: round(-line.penalties * 0.7, 2) }
+      ];
+    }
     if (sport === 'baseball') {
       var runs = clamp(line.margin, -8, 8);
       return [
@@ -210,7 +257,31 @@
     var byId = {};
     teams.forEach(function (t) { byId[t.id] = t; });
 
+    function simulateHockey(home, away) {
+      var margin = Math.round((home.strength - away.strength) * 0.35 + gauss() * 1.35);
+      if (margin === 0) margin = rand() < 0.55 ? 1 : -1;
+      var total = clamp(Math.round(6 + gauss() * 1.6), 2, 12);
+      if ((total + margin) % 2 !== 0) total += 1;
+      var homePts = (total + margin) / 2;
+      var awayPts = (total - margin) / 2;
+      if (homePts < 0 || awayPts < 0) {
+        homePts = Math.max(0, homePts);
+        awayPts = Math.max(0, awayPts);
+        if (homePts === awayPts) homePts += 1;
+      }
+      function side(allowed) {
+        return {
+          saves: clamp(Math.round(27 + gauss() * 4 - allowed * 1.1), 12, 42),
+          takeaways: clamp(Math.round(7 + gauss() * 2), 1, 16),
+          giveaways: clamp(Math.round(8 + gauss() * 2.2), 1, 20),
+          penalties: clamp(Math.round(4 + gauss() * 1.5), 0, 12)
+        };
+      }
+      return { homePts: homePts, awayPts: awayPts, home: side(awayPts), away: side(homePts) };
+    }
+
     function simulate(home, away) {
+      if (cfg.sport === 'hockey') return simulateHockey(home, away);
       var expected = home.strength - away.strength + 2;
       var margin = Math.round(expected + gauss() * 11);
       if (margin === 0) margin = rand() < 0.5 ? 1 : -1;
@@ -248,9 +319,13 @@
         oppPts: oppPts,
         win: pts > oppPts,
         margin: pts - oppPts,
-        efg: stat.efg,
-        turnovers: stat.turnovers,
-        rebMargin: stat.rebMargin
+        efg: stat.efg || 0,
+        turnovers: stat.turnovers || 0,
+        rebMargin: stat.rebMargin || 0,
+        saves: stat.saves,
+        takeaways: stat.takeaways,
+        giveaways: stat.giveaways,
+        penalties: stat.penalties
       };
       line.drivers = scoreDrivers(line, cfg.sport);
       line.change = round(line.drivers.reduce(function (sum, d) { return sum + d.value; }, 0), 2);
@@ -366,6 +441,15 @@
     { title: 'Rebounding', weight: '0.20 per rebound', text: 'Each rebound of margin over, or under, the opponent.' }
   ];
 
+  var HOCKEY_CARDS = [
+    { title: 'Goals', weight: '+2.00 each', text: 'Goals count as a positive. The weight is an example.' },
+    { title: 'Saves', weight: '+0.15 each', text: 'Saves count as a positive. The weight is an example.' },
+    { title: 'Takeaways', weight: '+0.40 each', text: 'Takeaways count as a positive. The weight is an example.' },
+    { title: 'Goals allowed', weight: '-1.60 each', text: 'Goals allowed count as a negative.' },
+    { title: 'Giveaways', weight: '-0.35 each', text: 'Giveaways count as a negative.' },
+    { title: 'Penalties', weight: '-0.70 each', text: 'Penalties count as a negative.' }
+  ];
+
   var BASEBALL_CARDS = [
     { title: 'Result', weight: '+3.00 or -3.00', text: 'A win adds three index points. A loss takes three away.' },
     { title: 'Run differential', weight: '0.45 per run', text: 'Each run of final margin, capped at 8 runs either way.' },
@@ -414,7 +498,7 @@
     sport: 'baseball',
     status: 'live',
     statusLabel: 'Live',
-    note: 'MLB team index futures are listed on CME now. Volume has been thin. Every number on this page is still example data, not a real FSPI level. This page does not state MLB contract sizes.',
+    note: 'MLB team index futures are listed on CME now. CME uses a standard contract at $10 times the index and a micro at $0.10, and each index resets to an example base of 7,500 for the season. Volume has been thin. Every level on this page is still invented.',
     defaultTeam: 'CHC',
     groupOrder: ['AL East', 'AL Central', 'AL West', 'NL East', 'NL Central', 'NL West'],
     groupLabels: {
@@ -443,6 +527,44 @@
         awayPts: 3,
         homeLine: { efg: 15, turnovers: 7, rebMargin: 3 },
         awayLine: { efg: 22, turnovers: 2, rebMargin: 0 }
+      }
+    ]
+  });
+
+  var nhl = buildLeague({
+    id: 'nhl',
+    name: 'NHL team index (example)',
+    shortName: 'NHL',
+    sport: 'hockey',
+    status: 'live',
+    statusLabel: 'Live',
+    note: 'NHL team index futures have been listed since September 28, 2026, for all 32 teams. CME lists a standard contract at $10 times the index, a micro at $0.10, monthly contracts, and weekly micro contracts. The example base is 7,500. Every level here is invented.',
+    defaultTeam: 'CHI',
+    groupOrder: ['Atlantic', 'Metropolitan', 'Central', 'Pacific'],
+    groupLabels: {
+      Atlantic: 'Atlantic',
+      Metropolitan: 'Metropolitan',
+      Central: 'Central',
+      Pacific: 'Pacific'
+    },
+    modelIntro: 'Hockey example. CME describes NHL scoring as goals, saves, and takeaways on the plus side, and goals allowed, giveaways, and penalties on the minus side. The weights below are mine, so the idea is easy to see. They are not the official formula, and these levels are not real FSPI values.',
+    modelCards: HOCKEY_CARDS,
+    teams: NHL_TEAMS,
+    seed: 1926,
+    sessions: 30,
+    minGames: 10,
+    maxGames: 14,
+    totalMean: 6,
+    totalSpread: 1.6,
+    scripted: [
+      {
+        session: 30,
+        home: 'CHI',
+        away: 'DET',
+        homePts: 3,
+        awayPts: 2,
+        homeLine: { saves: 16, takeaways: 3, giveaways: 16, penalties: 8 },
+        awayLine: { saves: 29, takeaways: 9, giveaways: 6, penalties: 3 }
       }
     ]
   });
@@ -586,6 +708,7 @@
     CONTRACT: CONTRACT,
     nba: nba,
     mlb: mlb,
+    nhl: nhl,
     womens: womens,
     athletes: athletes,
     fmt: fmt,

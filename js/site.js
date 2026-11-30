@@ -59,7 +59,8 @@
   }
 
   function plural(n, word) {
-    return n + ' ' + word + (n === 1 ? '' : 's');
+    var many = word === 'penalty' ? 'penalties' : word + 's';
+    return n + ' ' + (n === 1 ? word : many);
   }
 
   function prefersReducedMotion() {
@@ -362,6 +363,18 @@
         return plural(game.turnovers, 'walk') + ' vs a baseline of 3';
       case 'fielding':
         return plural(game.rebMargin, 'error') + ' vs a baseline of 1';
+      case 'goals':
+        return plural(game.pts, 'goal');
+      case 'saves':
+        return plural(game.saves, 'save');
+      case 'takeaways':
+        return plural(game.takeaways, 'takeaway');
+      case 'goalsAgainst':
+        return plural(game.oppPts, 'goal') + ' allowed';
+      case 'giveaways':
+        return plural(game.giveaways, 'giveaway');
+      case 'penalties':
+        return plural(game.penalties, 'penalty');
       default:
         return '';
     }
@@ -391,6 +404,18 @@
         return 'Allowing ' + plural(game.turnovers, 'walk') + ', against an example baseline of 3,' + effect;
       case 'fielding':
         return plural(game.rebMargin, 'error') + ', against an example baseline of 1,' + effect;
+      case 'goals':
+        return plural(game.pts, 'goal') + effect;
+      case 'saves':
+        return plural(game.saves, 'save') + effect;
+      case 'takeaways':
+        return plural(game.takeaways, 'takeaway') + effect;
+      case 'goalsAgainst':
+        return plural(game.oppPts, 'goal') + ' allowed' + effect;
+      case 'giveaways':
+        return plural(game.giveaways, 'giveaway') + effect;
+      case 'penalties':
+        return plural(game.penalties, 'penalty') + effect;
       default:
         return '';
     }
@@ -416,14 +441,18 @@
         ' points (' + fmt.pct(game.pct) + ') to ' + fmt.level(game.after) + '.';
 
     out.push({
-      text: team.city + (game.win ? ' beat ' : ' lost to ') + opp.city + ' ' + finalScore(game) +
+      text: team.full + (game.win ? ' beat ' : ' lost to ') + opp.full + ' ' + finalScore(game) +
         (game.home ? ' at home' : ' on the road') + ' in example session ' + game.session + '. ' + moved
     });
 
     if (game.win && game.change < 0) {
-      out.push({ text: 'A win, and the index still fell. The result counted. The rest of the box score counted for more.' });
+      out.push({ text: sport === 'hockey'
+        ? 'A win, and the index still fell. Goals helped. Goals allowed, giveaways, and penalties counted for more.'
+        : 'A win, and the index still fell. The result counted. The rest of the box score counted for more.' });
     } else if (!game.win && game.change > 0) {
-      out.push({ text: 'A loss, and the index still rose. The result counted against it. The rest of the box score counted for more.' });
+      out.push({ text: sport === 'hockey'
+        ? 'A loss, and the index still rose. Goals allowed hurt. Saves and takeaways counted for more.'
+        : 'A loss, and the index still rose. The result counted against it. The rest of the box score counted for more.' });
     }
 
     var helped = { lead: 'What helped.', text: ups.length ? sentences(ups) : 'Nothing in this example model.' };
@@ -434,7 +463,9 @@
     if (game.diverges) {
       var how = sport === 'baseball'
         ? 'In this example, that means the runs, the hitting, the walks, and the errors.'
-        : 'In this example, that means the margin, the shooting, the turnovers, and the boards.';
+        : sport === 'hockey'
+          ? 'In this example, goals, saves, and takeaways add, and goals allowed, giveaways, and penalties take away.'
+          : 'In this example, that means the margin, the shooting, the turnovers, and the boards.';
       out.push({ text: 'That is the difference between a performance index and a moneyline. A moneyline only asks who won. This index also asks how the team played. ' + how });
     }
 
@@ -633,7 +664,7 @@
 
   function initExplainer() {
     var fmt = D.fmt;
-    var leagues = { mlb: D.mlb, nba: D.nba };
+    var leagues = { mlb: D.mlb, nhl: D.nhl, nba: D.nba };
     var select = $('#team-select');
     var chartHost = $('#desk-chart');
     if (!select || !chartHost) return;
@@ -680,6 +711,7 @@
       var grid = $('#model-grid');
       if (!grid) return;
       clear(grid);
+      grid.classList.toggle('is-six', (league.modelCards || []).length === 6);
       (league.modelCards || []).forEach(function (card) {
         grid.appendChild(h('div', { class: 'model-item' }, [
           h('h3', { text: card.title }),
@@ -778,9 +810,9 @@
       setText('#fx-std-sub', fmt.level(team.level) + ' × $10');
       setText('#fx-micro', fmt.usd(team.level * micro));
       setText('#fx-micro-sub', fmt.level(team.level) + ' × $0.10');
-      var scope = league.sport === 'baseball'
-        ? 'These dollar figures use the sizes CME announced for the NBA contracts, $10 and $0.10. They are illustrative on this MLB view. This page does not state MLB contract sizes. Confirm those with CME. The math leaves out fees, commissions, and margin.'
-        : 'Illustrative math on example numbers, using the announced NBA sizes. It leaves out fees, commissions, and margin. Final contract terms come from CME and may differ. The December 15, 2026 launch is pending regulatory review.';
+      var scope = league.id === 'nba'
+        ? 'Illustrative math on example numbers, using the announced $10 and $0.10 sizes. It leaves out fees, commissions, and margin. Final contract terms come from CME and may differ. The December 15, 2026 launch is pending regulatory review.'
+        : 'Illustrative math on an invented level, using the CME sizes for this league: $10 standard and $0.10 micro. It leaves out fees, commissions, and margin. The level is example data, not a real FSPI value.';
       setText('#fx-scope', scope);
     }
 
@@ -865,7 +897,7 @@
 
   function initMovers() {
     var fmt = D.fmt;
-    var leagues = { mlb: D.mlb, nba: D.nba };
+    var leagues = { mlb: D.mlb, nhl: D.nhl, nba: D.nba };
     var league = D.mlb;
     var select = $('#session-select');
     var includeBox = $('#include-callout');
@@ -1178,7 +1210,7 @@
     var themeSelect = $('#w-theme');
     var live = $('#widget-live');
     var code = $('#embed-code');
-    var catalogs = { mlb: D.mlb, nba: D.nba };
+    var catalogs = { mlb: D.mlb, nhl: D.nhl, nba: D.nba };
 
     $all('.iw[data-team]').forEach(function (node) {
       var which = catalogs[node.getAttribute('data-league')] || catalogs.mlb;
@@ -1188,7 +1220,7 @@
 
     if (!teamSelect || !live) return;
 
-    [['mlb', 'MLB, live'], ['nba', 'NBA, launching Dec 15']].forEach(function (pair) {
+    [['mlb', 'MLB, live'], ['nhl', 'NHL, live'], ['nba', 'NBA, launching Dec 15']].forEach(function (pair) {
       var group = h('optgroup', { label: pair[1] });
       catalogs[pair[0]].teams.slice().sort(function (a, b) { return a.full.localeCompare(b.full); }).forEach(function (t) {
         group.appendChild(h('option', { value: pair[0] + ':' + t.id, text: t.full }));
