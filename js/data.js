@@ -62,6 +62,56 @@
     { id: 'UTA', city: 'Utah', name: 'Jazz', group: 'West' }
   ];
 
+  /* Full MLB club list. Index levels are invented. They are not FSPI values. */
+  var MLB_TEAMS = [
+    { id: 'BAL', city: 'Baltimore', name: 'Orioles', group: 'AL East' },
+    { id: 'BOS', city: 'Boston', name: 'Red Sox', group: 'AL East' },
+    { id: 'NYY', city: 'New York', name: 'Yankees', group: 'AL East' },
+    { id: 'TBR', city: 'Tampa Bay', name: 'Rays', group: 'AL East' },
+    { id: 'TOR', city: 'Toronto', name: 'Blue Jays', group: 'AL East' },
+    { id: 'CWS', city: 'Chicago', name: 'White Sox', group: 'AL Central' },
+    { id: 'CLE', city: 'Cleveland', name: 'Guardians', group: 'AL Central' },
+    { id: 'DET', city: 'Detroit', name: 'Tigers', group: 'AL Central' },
+    { id: 'KCR', city: 'Kansas City', name: 'Royals', group: 'AL Central' },
+    { id: 'MIN', city: 'Minnesota', name: 'Twins', group: 'AL Central' },
+    { id: 'ATH', city: 'Athletics', name: '', group: 'AL West' },
+    { id: 'HOU', city: 'Houston', name: 'Astros', group: 'AL West' },
+    { id: 'LAA', city: 'Los Angeles', name: 'Angels', group: 'AL West' },
+    { id: 'SEA', city: 'Seattle', name: 'Mariners', group: 'AL West' },
+    { id: 'TEX', city: 'Texas', name: 'Rangers', group: 'AL West' },
+    { id: 'ATL', city: 'Atlanta', name: 'Braves', group: 'NL East' },
+    { id: 'MIA', city: 'Miami', name: 'Marlins', group: 'NL East' },
+    { id: 'NYM', city: 'New York', name: 'Mets', group: 'NL East' },
+    { id: 'PHI', city: 'Philadelphia', name: 'Phillies', group: 'NL East' },
+    { id: 'WSH', city: 'Washington', name: 'Nationals', group: 'NL East' },
+    { id: 'CHC', city: 'Chicago', name: 'Cubs', group: 'NL Central' },
+    { id: 'CIN', city: 'Cincinnati', name: 'Reds', group: 'NL Central' },
+    { id: 'MIL', city: 'Milwaukee', name: 'Brewers', group: 'NL Central' },
+    { id: 'PIT', city: 'Pittsburgh', name: 'Pirates', group: 'NL Central' },
+    { id: 'STL', city: 'St. Louis', name: 'Cardinals', group: 'NL Central' },
+    { id: 'ARI', city: 'Arizona', name: 'Diamondbacks', group: 'NL West' },
+    { id: 'COL', city: 'Colorado', name: 'Rockies', group: 'NL West' },
+    { id: 'LAD', city: 'Los Angeles', name: 'Dodgers', group: 'NL West' },
+    { id: 'SDP', city: 'San Diego', name: 'Padres', group: 'NL West' },
+    { id: 'SFG', city: 'San Francisco', name: 'Giants', group: 'NL West' }
+  ];
+
+  /* Invented people. None of these are real athletes. */
+  var ATHLETES = [
+    { id: 'ELL', name: 'Mara Ellison', role: 'Guard' },
+    { id: 'PEC', name: 'Jonah Peck', role: 'Wing' },
+    { id: 'VOS', name: 'Adele Voss', role: 'Big' },
+    { id: 'HAR', name: 'Nico Harlow', role: 'Guard' },
+    { id: 'QUI', name: 'Sable Quinn', role: 'Wing' },
+    { id: 'VEL', name: 'Omar Veld', role: 'Big' },
+    { id: 'LAN', name: 'Priya Lang', role: 'Guard' },
+    { id: 'CHO', name: 'Ellis Cho', role: 'Wing' },
+    { id: 'CAL', name: 'Reed Callahan', role: 'Big' },
+    { id: 'OKO', name: 'Tessa Okonkwo', role: 'Wing' },
+    { id: 'MAR', name: 'Jules Marin', role: 'Guard' },
+    { id: 'INE', name: 'Inez Calder', role: 'Big' }
+  ];
+
   /* Invented clubs for an invented league. None of these are real teams. */
   var WOMENS_TEAMS = [
     { id: 'LSK', city: 'Lakeshore', name: 'Kestrels' },
@@ -114,7 +164,17 @@
     return list;
   }
 
-  function scoreDrivers(line) {
+  function scoreDrivers(line, sport) {
+    if (sport === 'baseball') {
+      var runs = clamp(line.margin, -8, 8);
+      return [
+        { key: 'result', label: 'Result', value: line.win ? MODEL.resultPoints : -MODEL.resultPoints },
+        { key: 'margin', label: 'Run differential', value: round(runs * 0.45, 2) },
+        { key: 'hitting', label: 'Hitting', value: round((line.efg - 24) * 0.22, 2) },
+        { key: 'pitching', label: 'Pitching', value: round((3 - line.turnovers) * 0.45, 2) },
+        { key: 'fielding', label: 'Fielding', value: round((1 - line.rebMargin) * 0.6, 2) }
+      ];
+    }
     var capped = clamp(line.margin, -MODEL.marginCap, MODEL.marginCap);
     return [
       { key: 'result', label: 'Result', value: line.win ? MODEL.resultPoints : -MODEL.resultPoints },
@@ -136,7 +196,7 @@
         id: t.id,
         city: t.city,
         name: t.name,
-        full: t.city + ' ' + t.name,
+        full: (t.city + ' ' + t.name).replace(/\s+/g, ' ').trim(),
         group: t.group || '',
         strength: strength,
         levels: [round(MODEL.base + strength * 9 + gauss() * 14, 2)],
@@ -161,6 +221,13 @@
       var reb = clamp(Math.round(gauss() * 5 + margin * 0.15), -16, 16);
 
       function line(pts, sign) {
+        if (cfg.sport === 'baseball') {
+          return {
+            efg: round(clamp(24 + (pts / perTeamMean - 1) * 14 + gauss() * 1.5, 12, 36), 1),
+            turnovers: clamp(Math.round(3 + gauss() * 1.2 - sign * margin * 0.15), 0, 8),
+            rebMargin: clamp(Math.round(1 + gauss() * 0.8 - sign * margin * 0.1), 0, 4)
+          };
+        }
         return {
           efg: round(clamp(MODEL.shootingBaseline + (pts / perTeamMean - 1) * 33 + gauss() * 1.6, 38, 66), 1),
           turnovers: clamp(Math.round(MODEL.turnoverBaseline + gauss() * 2.8 - sign * margin * 0.05), 6, 24),
@@ -185,7 +252,7 @@
         turnovers: stat.turnovers,
         rebMargin: stat.rebMargin
       };
-      line.drivers = scoreDrivers(line);
+      line.drivers = scoreDrivers(line, cfg.sport);
       line.change = round(line.drivers.reduce(function (sum, d) { return sum + d.value; }, 0), 2);
       line.before = team.levels[team.levels.length - 1];
       line.after = round(line.before + line.change, 2);
@@ -258,7 +325,18 @@
     });
 
     return {
+      id: cfg.id,
       name: cfg.name,
+      shortName: cfg.shortName,
+      sport: cfg.sport || 'hoops',
+      status: cfg.status,
+      statusLabel: cfg.statusLabel,
+      note: cfg.note,
+      defaultTeam: cfg.defaultTeam,
+      groupOrder: cfg.groupOrder || [],
+      groupLabels: cfg.groupLabels || {},
+      modelIntro: cfg.modelIntro,
+      modelCards: cfg.modelCards || [],
       sessions: cfg.sessions,
       teams: teams,
       byId: byId,
@@ -280,8 +358,35 @@
     };
   }
 
+  var HOOPS_CARDS = [
+    { title: 'Result', weight: '+3.00 or -3.00', text: 'A win adds three index points. A loss takes three away.' },
+    { title: 'Point differential', weight: '0.15 per point', text: 'Each point of final margin, capped at 20 points either way.' },
+    { title: 'Shooting', weight: '0.70 per percentage point', text: 'Shooting efficiency above or below a 52.0% example baseline.' },
+    { title: 'Turnovers', weight: '0.50 per turnover', text: 'Each turnover fewer or more than an example baseline of 14.' },
+    { title: 'Rebounding', weight: '0.20 per rebound', text: 'Each rebound of margin over, or under, the opponent.' }
+  ];
+
+  var BASEBALL_CARDS = [
+    { title: 'Result', weight: '+3.00 or -3.00', text: 'A win adds three index points. A loss takes three away.' },
+    { title: 'Run differential', weight: '0.45 per run', text: 'Each run of final margin, capped at 8 runs either way.' },
+    { title: 'Hitting', weight: '0.22 per hit per 100', text: 'Hits per 100 plate appearances, against an example baseline of 24.' },
+    { title: 'Pitching', weight: '0.45 per walk', text: 'Walks allowed, against an example baseline of 3. Fewer walks help.' },
+    { title: 'Fielding', weight: '0.60 per error', text: 'Errors, against an example baseline of 1. Fewer errors help.' }
+  ];
+
   var nba = buildLeague({
+    id: 'nba',
     name: 'NBA team index (example)',
+    shortName: 'NBA',
+    sport: 'hoops',
+    status: 'launching',
+    statusLabel: 'Launching Dec 15',
+    note: 'NBA team index futures are set to launch December 15, 2026, pending regulatory review. Every number on this page is example data, not a real FSPI level.',
+    defaultTeam: 'CHI',
+    groupOrder: ['East', 'West'],
+    groupLabels: { East: 'Eastern Conference', West: 'Western Conference' },
+    modelIntro: 'Basketball example. I made up these five drivers and their weights. FutureSports publishes the real FSPI methodology. This demo does not copy it.',
+    modelCards: HOOPS_CARDS,
     teams: NBA_TEAMS,
     seed: 2659,
     sessions: 30,
@@ -302,8 +407,58 @@
     ]
   });
 
+  var mlb = buildLeague({
+    id: 'mlb',
+    name: 'MLB team index (example)',
+    shortName: 'MLB',
+    sport: 'baseball',
+    status: 'live',
+    statusLabel: 'Live',
+    note: 'MLB team index futures are listed on CME now. Volume has been thin. Every number on this page is still example data, not a real FSPI level. This page does not state MLB contract sizes.',
+    defaultTeam: 'CHC',
+    groupOrder: ['AL East', 'AL Central', 'AL West', 'NL East', 'NL Central', 'NL West'],
+    groupLabels: {
+      'AL East': 'AL East',
+      'AL Central': 'AL Central',
+      'AL West': 'AL West',
+      'NL East': 'NL East',
+      'NL Central': 'NL Central',
+      'NL West': 'NL West'
+    },
+    modelIntro: 'Baseball example. I made up these five drivers and their weights. They are not the FSPI methodology, and they are not a claim about how the live MLB indexes are built.',
+    modelCards: BASEBALL_CARDS,
+    teams: MLB_TEAMS,
+    seed: 1908,
+    sessions: 30,
+    minGames: 12,
+    maxGames: 15,
+    totalMean: 9,
+    totalSpread: 2.4,
+    scripted: [
+      {
+        session: 30,
+        home: 'CHC',
+        away: 'PIT',
+        homePts: 4,
+        awayPts: 3,
+        homeLine: { efg: 15, turnovers: 7, rebMargin: 3 },
+        awayLine: { efg: 22, turnovers: 2, rebMargin: 0 }
+      }
+    ]
+  });
+
   var womens = buildLeague({
+    id: 'womens',
     name: 'Example Women\'s Pro League',
+    shortName: 'Example league',
+    sport: 'hoops',
+    status: 'concept',
+    statusLabel: 'Concept',
+    note: 'Invented league. Not a FutureSports product.',
+    defaultTeam: 'LSK',
+    groupOrder: [],
+    groupLabels: {},
+    modelCards: HOOPS_CARDS,
     teams: WOMENS_TEAMS,
     seed: 1161,
     sessions: 24,
@@ -312,6 +467,97 @@
     totalMean: 162,
     totalSpread: 12
   });
+
+  function playerDrivers(line) {
+    return [
+      { key: 'scoring', label: 'Scoring', value: round((line.points - 16) * 0.15, 2) },
+      { key: 'creation', label: 'Creation', value: round((line.assists - 4) * 0.28, 2) },
+      { key: 'defense', label: 'Defense', value: round((line.stops - 1.5) * 0.45, 2) },
+      { key: 'efficiency', label: 'Efficiency', value: round((line.efg - 50) * 0.12, 2) },
+      { key: 'availability', label: 'Availability', value: round((line.minutes - 28) * 0.08, 2) }
+    ];
+  }
+
+  function buildAthletes() {
+    var rand = mulberry32(4417);
+    var gauss = makeGauss(rand);
+    var sessions = 20;
+    var players = ATHLETES.map(function (p) {
+      return {
+        id: p.id,
+        name: p.name,
+        role: p.role,
+        full: p.name,
+        skill: gauss() * 2.2,
+        levels: [round(MODEL.base + gauss() * 12, 2)],
+        games: []
+      };
+    });
+
+    function box(player) {
+      var tilt = player.skill;
+      return {
+        points: clamp(Math.round(16 + tilt * 3 + gauss() * 6), 4, 36),
+        assists: clamp(Math.round(4 + tilt * 0.8 + gauss() * 2.2), 0, 14),
+        stops: clamp(Math.round(1.5 + gauss() * 1.3), 0, 7),
+        efg: round(clamp(50 + tilt * 1.5 + gauss() * 6, 32, 68), 1),
+        minutes: clamp(Math.round(28 + gauss() * 5), 8, 38)
+      };
+    }
+
+    players.forEach(function (player) {
+      for (var s = 1; s <= sessions; s++) {
+        var stat = box(player);
+        if (player.id === 'ELL' && s === sessions) {
+          stat = { points: 28, assists: 3, stops: 0, efg: 38, minutes: 34 };
+        }
+        var line = {
+          session: s,
+          teamId: player.id,
+          points: stat.points,
+          assists: stat.assists,
+          stops: stat.stops,
+          efg: stat.efg,
+          minutes: stat.minutes,
+          win: stat.points >= 16,
+          margin: stat.points - 16,
+          pts: stat.points,
+          oppPts: 0
+        };
+        line.drivers = playerDrivers(line);
+        line.change = round(line.drivers.reduce(function (sum, d) { return sum + d.value; }, 0), 2);
+        line.before = player.levels[player.levels.length - 1];
+        line.after = round(line.before + line.change, 2);
+        line.pct = round((line.change / line.before) * 100, 2);
+        line.diverges = line.points >= 22 && line.change < 0;
+        player.games.push(line);
+        player.levels.push(line.after);
+      }
+      player.level = player.levels[player.levels.length - 1];
+      player.start = player.levels[0];
+      player.windowChange = round(player.level - player.start, 2);
+      player.windowPct = round((player.windowChange / player.start) * 100, 2);
+      player.lastGame = player.games[player.games.length - 1];
+      delete player.skill;
+    });
+
+    return {
+      id: 'athletes',
+      name: 'Example player index',
+      sessions: sessions,
+      players: players,
+      byId: players.reduce(function (map, p) { map[p.id] = p; return map; }, {}),
+      modelCards: [
+        { title: 'Scoring', weight: '0.15 per point', text: 'Points above or below an example baseline of 16.' },
+        { title: 'Creation', weight: '0.28 per assist', text: 'Assists above or below an example baseline of 4.' },
+        { title: 'Defense', weight: '0.45 per stop', text: 'Stops, an invented count of steals and blocks, against a baseline of 1.5.' },
+        { title: 'Efficiency', weight: '0.12 per percentage point', text: 'Shooting efficiency against a 50% example baseline.' },
+        { title: 'Availability', weight: '0.08 per minute', text: 'Minutes above or below an example baseline of 28.' }
+      ]
+    };
+  }
+
+  var athletes = buildAthletes();
 
   var nf2 = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   var nf1 = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -339,7 +585,9 @@
     MODEL: MODEL,
     CONTRACT: CONTRACT,
     nba: nba,
+    mlb: mlb,
     womens: womens,
+    athletes: athletes,
     fmt: fmt,
     round: round
   };

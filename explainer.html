@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Index Explainer Desk | FutureSports concept demos by Virginia Shipp</title>
-  <meta name="description" content="Pick an NBA team, see an example index level and chart, and read in plain English what moved it. Concept demo by Virginia Shipp. Example data only.">
+  <meta name="description" content="Pick an MLB or NBA team, see an example index level and chart, and read in plain English what moved it. MLB is live. NBA launches December 15. Concept demo. Example data only.">
   <meta name="theme-color" content="#0d1014">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Index Explainer Desk | Concept demo by Virginia Shipp">
@@ -42,6 +42,7 @@
           <li><a href="explainer.html" aria-current="page">Desk</a></li>
           <li><a href="movers.html">Movers</a></li>
           <li><a href="womens.html">Women's</a></li>
+          <li><a href="athletes.html">Athletes</a></li>
           <li><a href="retail.html">Retail</a></li>
           <li><a href="firms.html">Firms</a></li>
           <li><a href="partners.html">Partners</a></li>
@@ -57,20 +58,36 @@
       <div>
         <p class="eyebrow"><span class="num">01</span> Education</p>
         <h1>Index Explainer Desk</h1>
-        <p class="lede">Pick an NBA team. See an example index level, the chart behind it, and a plain-English read on what moved it.</p>
+        <p class="lede">Pick a team in MLB, which is live, or in the NBA, which launches December 15. See an example index, the chart behind it, and a plain-English read on what moved it.</p>
       </div>
       <aside class="why">
         <h2 class="why-label">Why this helps FutureSports</h2>
-        <p>People trade what they can explain. The first question from a new trader is always the same: my team won, so why did the index fall? This desk answers it on one screen.</p>
+        <p>People trade what they can explain. The first question is the same in every league: my team won, so why did the index fall? This desk answers it for the league that is live and the one that is next.</p>
       </aside>
     </div>
   </section>
 
   <section class="section flush-top" id="desk" aria-label="Explainer desk">
     <div class="wrap">
+      <div class="league-switch" data-league-switch role="tablist" aria-label="League">
+        <button class="league-tab" type="button" role="tab" id="tab-mlb" data-league="mlb" aria-selected="true" aria-controls="desk">
+          <span class="league-tab-name">MLB</span>
+          <span class="league-tab-status">Live</span>
+        </button>
+        <button class="league-tab" type="button" role="tab" id="tab-nba" data-league="nba" aria-selected="false" aria-controls="desk">
+          <span class="league-tab-name">NBA</span>
+          <span class="league-tab-status">Launching Dec 15</span>
+        </button>
+        <span class="league-tab is-future"><span class="league-tab-name">NFL</span><span class="league-tab-status">Possible future</span><span class="sr-only">Not a listed product.</span></span>
+        <span class="league-tab is-future"><span class="league-tab-name">NHL</span><span class="league-tab-status">Possible future</span><span class="sr-only">Not a listed product.</span></span>
+        <span class="league-tab is-future"><span class="league-tab-name">Soccer</span><span class="league-tab-status">Possible future</span><span class="sr-only">Not a listed product.</span></span>
+      </div>
+      <p class="league-note" id="league-note">MLB team index futures are listed on CME now. Every number below is example data, not a real FSPI level.</p>
+      <p class="note">NFL, NHL, and soccer are shown only as possible later leagues. They are not listed products, and this site does not claim they exist.</p>
+
       <div class="controls">
         <div class="field">
-          <label for="team-select">Pick an NBA team</label>
+          <label for="team-select">Pick a team</label>
           <select id="team-select"></select>
         </div>
         <button class="btn btn-ghost" type="button" id="show-divergence">Show a win where the index fell</button>
@@ -153,8 +170,8 @@
           <h2 id="idea-title">A performance index, not a moneyline</h2>
         </header>
         <div class="prose">
-          <p>A moneyline asks one question: who won? A performance index asks how the team played. The result counts. So do the margin, the shooting, the turnovers, and the boards.</p>
-          <p>Most nights the two agree. Some nights they do not. A team can win an ugly game and see its index slip. A team can lose a strong game on the road and see its index hold up.</p>
+          <p>A moneyline asks one question: who won? A performance index asks how the team played. In the basketball example, that includes the margin, the shooting, the turnovers, and the boards. In the baseball example, it includes the runs, the hitting, the walks, and the errors.</p>
+          <p>Most nights the result and the index agree. Some nights they do not. A team can win an ugly game and see its index slip. A team can lose a strong game on the road and see its index hold up.</p>
           <p>That is the product working as designed. It needs a clear explanation the morning after, because that is when a new trader decides whether to trust it.</p>
         </div>
       </div>
@@ -163,34 +180,8 @@
         <h3 class="panel-title">The example model behind this demo</h3>
         <span class="tag tag-example">Invented weights</span>
       </div>
-      <div class="model-grid">
-        <div class="model-item">
-          <h3>Result</h3>
-          <p class="model-weight">+3.00 or -3.00</p>
-          <p>A win adds three index points. A loss takes three away.</p>
-        </div>
-        <div class="model-item">
-          <h3>Point differential</h3>
-          <p class="model-weight">0.15 per point</p>
-          <p>Each point of final margin, capped at 20 points either way.</p>
-        </div>
-        <div class="model-item">
-          <h3>Shooting</h3>
-          <p class="model-weight">0.70 per percentage point</p>
-          <p>Shooting efficiency above or below a 52.0% example baseline.</p>
-        </div>
-        <div class="model-item">
-          <h3>Turnovers</h3>
-          <p class="model-weight">0.50 per turnover</p>
-          <p>Each turnover fewer or more than an example baseline of 14.</p>
-        </div>
-        <div class="model-item">
-          <h3>Rebounding</h3>
-          <p class="model-weight">0.20 per rebound</p>
-          <p>Each rebound of margin over, or under, the opponent.</p>
-        </div>
-      </div>
-      <p class="note mt-sm">I made up these five drivers and their weights so the idea is easy to see. FutureSports publishes the real FSPI methodology. This demo does not copy it or try to approximate it.</p>
+      <div class="model-grid" id="model-grid"></div>
+      <p class="note mt-sm" id="model-note">The example model changes with the league. Both versions are invented.</p>
     </div>
   </section>
 
@@ -235,7 +226,7 @@
       <div class="stack-lg">
         <div class="prose">
           <p>An index future is a contract whose value follows the index. Buy it if you think the index will rise. Sell it if you think it will fall. You are not buying a team, and you are not betting on one game.</p>
-          <p>CME has announced two sizes for NBA team index futures. The standard contract is $10 times the index. The micro contract is $0.10 times the index. Monthly and weekly contracts are set to launch on December 15, 2026, pending regulatory review, and will trade through brokerage firms.</p>
+          <p>MLB team index futures are listed on CME now. CME has announced monthly and weekly NBA team index futures for December 15, 2026, pending regulatory review, in two sizes: $10 standard and $0.10 micro, traded through brokerage firms. This page does not state MLB contract sizes.</p>
         </div>
 
         <div class="panel panel-dark on-dark">
@@ -259,7 +250,7 @@
             <li>A 5-point rise in the index is worth $50.00 on one standard contract and $0.50 on one micro contract.</li>
             <li>A 5-point fall costs a buyer the same amounts. A seller gains them.</li>
           </ul>
-          <p class="note mt-md">Illustrative math on example numbers. It leaves out fees, commissions, and margin. Final contract terms come from CME and may differ. The December 15, 2026 launch is pending regulatory review.</p>
+          <p class="note mt-md" id="fx-scope">Illustrative math on example numbers. It leaves out fees, commissions, and margin. Final contract terms come from CME and may differ. The December 15, 2026 NBA launch is pending regulatory review.</p>
         </div>
 
         <p><a class="btn" href="retail.html#calculator">Try the P&amp;L calculator</a></p>
@@ -272,7 +263,7 @@
   <div class="wrap footer-row">
     <div>
       <p class="footer-line">Built by Virginia Shipp as a concept portfolio for FutureSports. Example data only.</p>
-      <p class="footer-fine">Not affiliated with or endorsed by FutureSports, CME Group, or the NBA. Nothing here is financial advice. Contact: <a href="mailto:virginiashipp21@gmail.com">virginiashipp21@gmail.com</a></p>
+      <p class="footer-fine">Not affiliated with or endorsed by FutureSports, CME Group, the NBA, or MLB. Nothing here is financial advice. Contact: <a href="mailto:virginiashipp21@gmail.com">virginiashipp21@gmail.com</a></p>
     </div>
     <nav aria-label="Footer">
       <ul class="footer-nav">

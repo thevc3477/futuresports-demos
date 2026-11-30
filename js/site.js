@@ -339,12 +339,16 @@
     return (game.win ? 'W ' : 'L ') + D.fmt.score(game);
   }
 
-  function driverDetail(driver, game) {
+  function driverDetail(driver, game, sport) {
     var M = D.MODEL;
+    var runs = Math.abs(game.margin) === 1 ? 'run' : 'runs';
     switch (driver.key) {
       case 'result':
         return (game.win ? 'Won ' : 'Lost ') + D.fmt.score(game);
       case 'margin':
+        if (sport === 'baseball') {
+          return (game.margin > 0 ? '+' : '') + game.margin + ' ' + runs + (Math.abs(game.margin) > 8 ? ', capped at 8' : '');
+        }
         return (game.margin > 0 ? '+' : '') + game.margin + ' points' + (Math.abs(game.margin) > M.marginCap ? ', capped at ' + M.marginCap : '');
       case 'shooting':
         return D.fmt.fixed1(game.efg) + '% vs ' + D.fmt.fixed1(M.shootingBaseline) + '% baseline';
@@ -352,18 +356,28 @@
         return game.turnovers + ' vs baseline of ' + M.turnoverBaseline;
       case 'rebounds':
         return game.rebMargin === 0 ? 'Even on the boards' : (game.rebMargin > 0 ? '+' : '') + game.rebMargin + ' rebound margin';
+      case 'hitting':
+        return D.fmt.fixed1(game.efg) + ' hits per 100 vs a baseline of 24';
+      case 'pitching':
+        return plural(game.turnovers, 'walk') + ' vs a baseline of 3';
+      case 'fielding':
+        return plural(game.rebMargin, 'error') + ' vs a baseline of 1';
       default:
         return '';
     }
   }
 
-  function driverSentence(driver, game) {
+  function driverSentence(driver, game, sport) {
     var M = D.MODEL;
     var effect = (driver.value >= 0 ? ' added ' : ' took away ') + D.fmt.level(Math.abs(driver.value)) + '.';
+    var runWord = Math.abs(game.margin) === 1 ? 'run' : 'run';
     switch (driver.key) {
       case 'result':
         return (game.win ? 'The win' : 'The loss') + effect;
       case 'margin':
+        if (sport === 'baseball') {
+          return 'The ' + Math.abs(game.margin) + '-' + runWord + ' ' + (game.win ? 'margin' : 'deficit') + effect;
+        }
         return 'The ' + Math.abs(game.margin) + '-point ' + (game.win ? 'margin' : 'deficit') + effect;
       case 'shooting':
         return 'Shooting at ' + D.fmt.fixed1(game.efg) + '%, against a ' + D.fmt.fixed1(M.shootingBaseline) + '% example baseline,' + effect;
@@ -371,6 +385,12 @@
         return 'Committing ' + plural(game.turnovers, 'turnover') + ', against an example baseline of ' + M.turnoverBaseline + ',' + effect;
       case 'rebounds':
         return 'A ' + Math.abs(game.rebMargin) + '-rebound ' + (driver.value >= 0 ? 'edge' : 'deficit') + effect;
+      case 'hitting':
+        return 'Hitting ' + D.fmt.fixed1(game.efg) + ' per 100, against an example baseline of 24,' + effect;
+      case 'pitching':
+        return 'Allowing ' + plural(game.turnovers, 'walk') + ', against an example baseline of 3,' + effect;
+      case 'fielding':
+        return plural(game.rebMargin, 'error') + ', against an example baseline of 1,' + effect;
       default:
         return '';
     }
@@ -379,6 +399,7 @@
   /* Returns short paragraphs: { lead, text }. The lead is shown in bold. */
   function explainGame(league, game) {
     var fmt = D.fmt;
+    var sport = league.sport;
     var team = league.byId[game.teamId];
     var opp = league.byId[game.oppId];
     var ups = game.drivers.filter(function (d) { return d.value > 0; }).sort(function (a, b) { return b.value - a.value; });
@@ -386,7 +407,7 @@
     var out = [];
 
     function sentences(list) {
-      return list.map(function (d) { return driverSentence(d, game); }).join(' ');
+      return list.map(function (d) { return driverSentence(d, game, sport); }).join(' ');
     }
 
     var moved = game.change === 0
@@ -411,13 +432,16 @@
     else out.push(hurt, helped);
 
     if (game.diverges) {
-      out.push({ text: 'That is the difference between a performance index and a moneyline. A moneyline only asks who won. This index also asks how the team played.' });
+      var how = sport === 'baseball'
+        ? 'In this example, that means the runs, the hitting, the walks, and the errors.'
+        : 'In this example, that means the margin, the shooting, the turnovers, and the boards.';
+      out.push({ text: 'That is the difference between a performance index and a moneyline. A moneyline only asks who won. This index also asks how the team played. ' + how });
     }
 
     return out;
   }
 
-  function renderDrivers(host, game) {
+  function renderDrivers(host, game, sport) {
     var fmt = D.fmt;
     var scale = Math.max.apply(null, game.drivers.map(function (d) { return Math.abs(d.value); }).concat([Math.abs(game.change), 1]));
     clear(host);
@@ -436,7 +460,7 @@
     }
 
     game.drivers.forEach(function (d) {
-      row(d.label, driverDetail(d, game), d.value, false);
+      row(d.label, driverDetail(d, game, sport), d.value, false);
     });
     row('Net index move', fmt.pct(game.pct) + ' on ' + fmt.level(game.before), game.change, true);
   }
@@ -466,7 +490,7 @@
       box.appendChild(h('p', {}, [para.lead ? h('strong', { text: para.lead + ' ' }) : null, para.text]));
     });
 
-    renderDrivers($(ids.drivers), game);
+    renderDrivers($(ids.drivers), game, league.sport);
   }
 
   function chartTip(league, team) {
@@ -477,7 +501,7 @@
       var game = bySession[i];
       var lines = ['Level ' + fmt.level(team.levels[i])];
       if (game) {
-        lines.push(resultShort(game) + (game.home ? ' vs ' : ' at ') + game.oppId);
+        lines.push(resultShort(game) + (game.home ? ' vs ' : ' at ') + (league.byId[game.oppId] ? (league.byId[game.oppId].name || league.byId[game.oppId].city) : game.oppId));
         lines.push('Index ' + fmt.points(game.change) + ' (' + fmt.pct(game.pct) + ')');
       } else if (i > 0) {
         lines.push('No game. Level unchanged.');
@@ -538,8 +562,8 @@
 
   function initHome() {
     var fmt = D.fmt;
-    var league = D.nba;
-    var team = league.byId.CHI;
+    var league = D.mlb;
+    var team = league.byId.CHC;
     var game = team.lastGame;
     var panel = $('#hero-panel');
     if (!panel) return;
@@ -550,6 +574,8 @@
     change.textContent = fmt.points(game.change) + ' pts (' + fmt.pct(game.pct) + ') after a ' + finalScore(game) + (game.win ? ' win' : ' loss');
     setDirection(change, game.change);
     sparkline($('#hp-spark'), team.levels, true);
+    var deskLink = $('.hero-panel-link');
+    if (deskLink) deskLink.setAttribute('href', 'explainer.html?league=mlb&team=' + team.id + '&session=' + game.session);
 
     var list = $('#hp-movers');
     clear(list);
@@ -563,38 +589,62 @@
 
   /* ---------- Index Explainer Desk ---------- */
 
+  function readParams() {
+    try {
+      return new URLSearchParams(window.location.search);
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function markLeagueTabs(id) {
+    $all('[data-league-switch] [data-league]').forEach(function (btn) {
+      var on = btn.getAttribute('data-league') === id;
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+
+  function bindLeagueTabs(setLeague) {
+    var tabs = $all('[data-league-switch] [data-league]');
+    tabs.forEach(function (btn, index) {
+      btn.addEventListener('click', function () {
+        setLeague(btn.getAttribute('data-league'));
+      });
+      btn.addEventListener('keydown', function (event) {
+        var next = null;
+        if (event.key === 'ArrowRight') next = tabs[(index + 1) % tabs.length];
+        if (event.key === 'ArrowLeft') next = tabs[(index - 1 + tabs.length) % tabs.length];
+        if (next) {
+          event.preventDefault();
+          next.focus();
+          setLeague(next.getAttribute('data-league'));
+        }
+      });
+    });
+  }
+
+  function oppLabel(league, id) {
+    var team = league.byId[id];
+    if (!team) return id;
+    return team.name || team.city;
+  }
+
+  /* ---------- Index Explainer Desk ---------- */
+
   function initExplainer() {
     var fmt = D.fmt;
-    var league = D.nba;
+    var leagues = { mlb: D.mlb, nba: D.nba };
     var select = $('#team-select');
     var chartHost = $('#desk-chart');
     if (!select || !chartHost) return;
 
-    [['East', 'Eastern Conference'], ['West', 'Western Conference']].forEach(function (pair) {
-      var group = h('optgroup', { label: pair[1] });
-      league.teams
-        .filter(function (t) { return t.group === pair[0]; })
-        .sort(function (a, b) { return a.full.localeCompare(b.full); })
-        .forEach(function (t) { group.appendChild(h('option', { value: t.id, text: t.full })); });
-      select.appendChild(group);
-    });
-
-    var params;
-    try {
-      params = new URLSearchParams(window.location.search);
-    } catch (err) {
-      params = null;
-    }
-    var wantedTeam = params && params.get('team');
-    var wantedSession = params && parseInt(params.get('session'), 10);
-
-    var state = { team: league.byId[wantedTeam] || league.byId.CHI, game: null };
+    var league = D.mlb;
+    var state = { team: D.mlb.byId.CHC, game: D.mlb.byId.CHC.lastGame };
+    var cursor = -1;
 
     function gameAt(team, session) {
       return team.games.filter(function (g) { return g.session === session; })[0] || null;
     }
-
-    state.game = gameAt(state.team, wantedSession) || state.team.lastGame;
 
     var chart = lineChart(chartHost, function () {
       var team = state.team;
@@ -613,6 +663,65 @@
           fmt.level(team.start) + ' and ends at ' + fmt.level(team.level) + '.'
       };
     });
+
+    function fillTeams() {
+      clear(select);
+      league.groupOrder.forEach(function (key) {
+        var group = h('optgroup', { label: league.groupLabels[key] || key });
+        league.teams
+          .filter(function (t) { return t.group === key; })
+          .sort(function (a, b) { return a.full.localeCompare(b.full); })
+          .forEach(function (t) { group.appendChild(h('option', { value: t.id, text: t.full })); });
+        select.appendChild(group);
+      });
+    }
+
+    function renderModel() {
+      var grid = $('#model-grid');
+      if (!grid) return;
+      clear(grid);
+      (league.modelCards || []).forEach(function (card) {
+        grid.appendChild(h('div', { class: 'model-item' }, [
+          h('h3', { text: card.title }),
+          h('p', { class: 'model-weight', text: card.weight }),
+          h('p', { text: card.text })
+        ]));
+      });
+      setText('#model-note', league.modelIntro || '');
+    }
+
+    function renderBoard() {
+      var board = $('#board-body');
+      if (!board) return;
+      clear(board);
+      league.divergences().slice(0, 8).forEach(function (game) {
+        var team = league.byId[game.teamId];
+        var against = game.drivers
+          .filter(function (d) { return game.win ? d.value < 0 : d.value > 0; })
+          .sort(function (a, b) { return Math.abs(b.value) - Math.abs(a.value); })
+          .slice(0, 2)
+          .map(function (d) { return d.label + ' ' + fmt.points(d.value); })
+          .join(', ');
+        var move = h('td', { class: 'num', text: fmt.points(game.change) });
+        setDirection(move, game.change);
+        var open = h('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Open' });
+        open.setAttribute('aria-label', 'Open ' + team.full + ', session ' + game.session + ', on the desk');
+        open.addEventListener('click', function () {
+          setTeam(game.teamId, game.session);
+          var desk = $('#desk');
+          if (desk) desk.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+          select.focus({ preventScroll: true });
+        });
+        board.appendChild(h('tr', {}, [
+          h('td', { class: 'mono', text: 'S' + game.session }),
+          h('th', { scope: 'row', text: team.full }),
+          h('td', { text: (game.win ? 'Won ' : 'Lost ') + fmt.score(game) + (game.home ? ' vs ' : ' at ') + oppLabel(league, game.oppId) }),
+          move,
+          h('td', { text: against }),
+          h('td', { class: 'right' }, [open])
+        ]));
+      });
+    }
 
     function renderSummary() {
       var team = state.team;
@@ -649,7 +758,7 @@
         }, [
           h('span', { class: 'game-sess', text: 'S' + game.session }),
           h('span', { class: 'game-main' }, [
-            h('strong', { text: resultShort(game) + (game.home ? ' vs ' : ' at ') + league.byId[game.oppId].city }),
+            h('strong', { text: resultShort(game) + (game.home ? ' vs ' : ' at ') + oppLabel(league, game.oppId) }),
             h('span', { class: 'game-sub', text: game.diverges ? divergenceLabel(game) : (game.win ? 'Win' : 'Loss') + ', index ' + (game.change >= 0 ? 'up' : 'down') })
           ]),
           move
@@ -669,11 +778,15 @@
       setText('#fx-std-sub', fmt.level(team.level) + ' × $10');
       setText('#fx-micro', fmt.usd(team.level * micro));
       setText('#fx-micro-sub', fmt.level(team.level) + ' × $0.10');
+      var scope = league.sport === 'baseball'
+        ? 'These dollar figures use the sizes CME announced for the NBA contracts, $10 and $0.10. They are illustrative on this MLB view. This page does not state MLB contract sizes. Confirm those with CME. The math leaves out fees, commissions, and margin.'
+        : 'Illustrative math on example numbers, using the announced NBA sizes. It leaves out fees, commissions, and margin. Final contract terms come from CME and may differ. The December 15, 2026 launch is pending regulatory review.';
+      setText('#fx-scope', scope);
     }
 
     function syncUrl() {
       try {
-        window.history.replaceState(null, '', '?team=' + state.team.id + '&session=' + state.game.session);
+        window.history.replaceState(null, '', '?league=' + league.id + '&team=' + state.team.id + '&session=' + state.game.session);
       } catch (err) {
         /* Some browsers block history changes on file URLs. The page works without it. */
       }
@@ -698,7 +811,7 @@
     }
 
     function setTeam(id, session) {
-      var team = league.byId[id];
+      var team = league.byId[id] || league.byId[league.defaultTeam];
       if (!team) return;
       state.team = team;
       state.game = gameAt(team, session) || team.lastGame;
@@ -711,73 +824,63 @@
       syncUrl();
     }
 
+    function setLeague(id, teamId, session) {
+      league = leagues[id] || D.mlb;
+      cursor = -1;
+      markLeagueTabs(league.id);
+      setText('#league-note', league.note);
+      fillTeams();
+      renderModel();
+      renderBoard();
+      setTeam(teamId, session);
+    }
+
     select.addEventListener('change', function () {
       setTeam(select.value);
     });
 
-    var winsThatFell = league.divergences().filter(function (g) { return g.win; });
-    var cursor = -1;
     var cycleBtn = $('#show-divergence');
     if (cycleBtn) {
       cycleBtn.addEventListener('click', function () {
-        cursor = (cursor + 1) % winsThatFell.length;
-        var game = winsThatFell[cursor];
-        if (state.game === game && winsThatFell.length > 1) {
-          cursor = (cursor + 1) % winsThatFell.length;
-          game = winsThatFell[cursor];
+        var wins = league.divergences().filter(function (g) { return g.win; });
+        if (!wins.length) return;
+        cursor = (cursor + 1) % wins.length;
+        var game = wins[cursor];
+        if (state.game === game && wins.length > 1) {
+          cursor = (cursor + 1) % wins.length;
+          game = wins[cursor];
         }
         setTeam(game.teamId, game.session);
       });
     }
 
-    var board = $('#board-body');
-    if (board) {
-      league.divergences().slice(0, 8).forEach(function (game) {
-        var team = league.byId[game.teamId];
-        var against = game.drivers
-          .filter(function (d) { return game.win ? d.value < 0 : d.value > 0; })
-          .sort(function (a, b) { return Math.abs(b.value) - Math.abs(a.value); })
-          .slice(0, 2)
-          .map(function (d) { return d.label + ' ' + fmt.points(d.value); })
-          .join(', ');
-        var move = h('td', { class: 'num', text: fmt.points(game.change) });
-        setDirection(move, game.change);
-        var open = h('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Open' });
-        open.setAttribute('aria-label', 'Open ' + team.full + ', session ' + game.session + ', on the desk');
-        open.addEventListener('click', function () {
-          setTeam(game.teamId, game.session);
-          var desk = $('#desk');
-          if (desk) desk.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
-          select.focus({ preventScroll: true });
-        });
-        board.appendChild(h('tr', {}, [
-          h('td', { class: 'mono', text: 'S' + game.session }),
-          h('th', { scope: 'row', text: team.full }),
-          h('td', { text: (game.win ? 'Won ' : 'Lost ') + fmt.score(game) + (game.home ? ' vs ' : ' at ') + game.oppId }),
-          move,
-          h('td', { text: against }),
-          h('td', { class: 'right' }, [open])
-        ]));
-      });
-    }
+    bindLeagueTabs(function (id) { setLeague(id); });
 
-    setTeam(state.team.id, state.game.session);
+    var params = readParams();
+    var startLeague = params && leagues[params.get('league')] ? params.get('league') : 'mlb';
+    setLeague(startLeague, params && params.get('team'), params && parseInt(params.get('session'), 10));
   }
 
   /* ---------- Movers ---------- */
 
   function initMovers() {
     var fmt = D.fmt;
-    var league = D.nba;
+    var leagues = { mlb: D.mlb, nba: D.nba };
+    var league = D.mlb;
     var select = $('#session-select');
     var includeBox = $('#include-callout');
     if (!select) return;
 
-    for (var n = league.sessions; n > league.sessions - 5; n--) {
-      select.appendChild(h('option', { value: n, text: 'Example session ' + n }));
-    }
-
     var current = '';
+
+    function fillSessions(prefer) {
+      clear(select);
+      for (var n = league.sessions; n > league.sessions - 5; n--) {
+        select.appendChild(h('option', { value: n, text: 'Example session ' + n }));
+      }
+      if (prefer) select.value = String(prefer);
+      if (!select.value) select.value = String(league.sessions);
+    }
 
     function pickCallout(lines) {
       var wins = lines.filter(function (l) { return l.win && l.change < 0; }).sort(function (a, b) { return a.change - b.change; });
@@ -787,7 +890,7 @@
     }
 
     function calloutSentence(line) {
-      var city = league.byId[line.teamId].city;
+      var city = oppLabel(league, line.teamId);
       var size = fmt.level(Math.abs(line.pct)) + '%';
       return line.win
         ? city + ' won and its index still fell ' + size + '.'
@@ -801,8 +904,8 @@
       return h('li', {}, [
         h('span', { class: 'mover-rank', text: String(rank) }),
         h('div', { class: 'mover-team' }, [
-          h('a', { href: 'explainer.html?team=' + team.id + '&session=' + line.session, text: team.full }),
-          h('span', { text: resultShort(line) + (line.home ? ' vs ' : ' at ') + line.oppId + ', level ' + fmt.level(line.after) })
+          h('a', { href: 'explainer.html?league=' + league.id + '&team=' + team.id + '&session=' + line.session, text: team.full }),
+          h('span', { text: resultShort(line) + (line.home ? ' vs ' : ' at ') + oppLabel(league, line.oppId) + ', level ' + fmt.level(line.after) })
         ]),
         move
       ]);
@@ -820,6 +923,15 @@
       ]);
     }
 
+    function setShareTitle() {
+      var title = $('#sc-title');
+      if (!title) return;
+      clear(title);
+      title.appendChild(doc.createTextNode(league.shortName + ' index'));
+      title.appendChild(doc.createElement('br'));
+      title.appendChild(h('em', { text: 'movers' }));
+    }
+
     function render() {
       var session = parseInt(select.value, 10);
       var lines = league.movers(session);
@@ -833,7 +945,7 @@
         ? 'This session: ' + calloutSentence(callout)
         : 'No game in this session had the score and the index disagree.');
 
-      setText('#movers-session-label', 'Example session ' + session + '. ' + plural(lines.length / 2, 'example game') + '.');
+      setText('#movers-session-label', league.shortName + '. Example session ' + session + '. ' + plural(lines.length / 2, 'example game') + '.');
 
       var gainHost = $('#gainers');
       var loseHost = $('#losers');
@@ -842,7 +954,7 @@
       gainers.forEach(function (l, i) { gainHost.appendChild(listRow(l, i + 1)); });
       losers.forEach(function (l, i) { loseHost.appendChild(listRow(l, i + 1)); });
 
-      var text = ['NBA team index movers', 'Example session ' + session, '', 'Up'];
+      var text = [league.shortName + ' team index movers', 'Example session ' + session, '', 'Up'];
       gainers.forEach(function (l) { text.push(l.teamId + ' ' + fmt.pct(l.pct)); });
       text.push('', 'Down');
       losers.forEach(function (l) { text.push(l.teamId + ' ' + fmt.pct(l.pct)); });
@@ -854,7 +966,7 @@
 
       setText('#post-body', current);
       setText('#post-count', current.length + ' of 280 characters');
-
+      setShareTitle();
       setText('#sc-session', 'Example session ' + session);
       var scale = Math.max.apply(null, gainers.concat(losers).map(function (l) { return Math.abs(l.pct); }).concat([0.01]));
       var scGain = $('#sc-gainers');
@@ -877,8 +989,27 @@
       setText('#copy-status', '');
     }
 
-    select.addEventListener('change', render);
+    function syncUrl() {
+      try {
+        window.history.replaceState(null, '', '?league=' + league.id + '&session=' + select.value);
+      } catch (err) {}
+    }
+
+    function setLeague(id, session) {
+      league = leagues[id] || D.mlb;
+      markLeagueTabs(league.id);
+      setText('#league-note', league.note);
+      fillSessions(session);
+      render();
+      syncUrl();
+    }
+
+    select.addEventListener('change', function () {
+      render();
+      syncUrl();
+    });
     includeBox.addEventListener('change', render);
+    bindLeagueTabs(function (id) { setLeague(id, select.value); });
 
     var copyBtn = $('#copy-post');
     var status = $('#copy-status');
@@ -900,7 +1031,9 @@
       });
     });
 
-    render();
+    var params = readParams();
+    var startLeague = params && leagues[params.get('league')] ? params.get('league') : 'mlb';
+    setLeague(startLeague, params && params.get('session'));
   }
 
   /* ---------- Women's concept ---------- */
@@ -1041,31 +1174,45 @@
   /* ---------- Partner kit ---------- */
 
   function initPartners() {
-    var league = D.nba;
     var teamSelect = $('#w-team');
     var themeSelect = $('#w-theme');
     var live = $('#widget-live');
     var code = $('#embed-code');
+    var catalogs = { mlb: D.mlb, nba: D.nba };
 
     $all('.iw[data-team]').forEach(function (node) {
-      var team = league.byId[node.getAttribute('data-team')];
+      var which = catalogs[node.getAttribute('data-league')] || catalogs.mlb;
+      var team = which.byId[node.getAttribute('data-team')];
       if (team) renderWidget(node, team, node.getAttribute('data-theme'));
     });
 
     if (!teamSelect || !live) return;
 
-    league.teams.slice().sort(function (a, b) { return a.full.localeCompare(b.full); }).forEach(function (t) {
-      teamSelect.appendChild(h('option', { value: t.id, text: t.full }));
+    [['mlb', 'MLB, live'], ['nba', 'NBA, launching Dec 15']].forEach(function (pair) {
+      var group = h('optgroup', { label: pair[1] });
+      catalogs[pair[0]].teams.slice().sort(function (a, b) { return a.full.localeCompare(b.full); }).forEach(function (t) {
+        group.appendChild(h('option', { value: pair[0] + ':' + t.id, text: t.full }));
+      });
+      teamSelect.appendChild(group);
     });
-    teamSelect.value = 'CHI';
+    teamSelect.value = 'mlb:CHC';
+
+    function selectedTeam() {
+      var parts = (teamSelect.value || 'mlb:CHC').split(':');
+      var which = catalogs[parts[0]] || catalogs.mlb;
+      return { leagueId: which.id, team: which.byId[parts[1]] || which.byId[which.defaultTeam] };
+    }
 
     function update() {
-      var team = league.byId[teamSelect.value];
+      var picked = selectedTeam();
+      var team = picked.team;
       var theme = themeSelect.value;
       renderWidget(live, team, theme);
       clear(code);
       code.appendChild(h('span', { class: 'c', text: '<!-- Illustrative only. This file and feed do not exist. -->' }));
-      code.appendChild(doc.createTextNode('\n<div class="team-index-widget"\n     data-team="'));
+      code.appendChild(doc.createTextNode('\n<div class="team-index-widget"\n     data-league="'));
+      code.appendChild(h('span', { class: 'k', text: picked.leagueId }));
+      code.appendChild(doc.createTextNode('"\n     data-team="'));
       code.appendChild(h('span', { class: 'k', text: team.id }));
       code.appendChild(doc.createTextNode('"\n     data-theme="'));
       code.appendChild(h('span', { class: 'k', text: theme }));
@@ -1075,6 +1222,171 @@
     teamSelect.addEventListener('change', update);
     themeSelect.addEventListener('change', update);
     update();
+  }
+
+  /* ---------- Athlete index concept ---------- */
+
+  function initAthletes() {
+    var fmt = D.fmt;
+    var book = D.athletes;
+    var body = $('#a-table-body');
+    var chartHost = $('#a-chart');
+    if (!body || !chartHost || !book) return;
+
+    var ranked = book.players.slice().sort(function (a, b) { return b.level - a.level; });
+    var state = { player: book.byId.ELL || ranked[0], line: null };
+
+    function sentence(driver, line) {
+      var effect = (driver.value >= 0 ? ' added ' : ' took away ') + fmt.level(Math.abs(driver.value)) + '.';
+      switch (driver.key) {
+        case 'scoring':
+          return plural(line.points, 'point') + ', against an example baseline of 16,' + effect;
+        case 'creation':
+          return plural(line.assists, 'assist') + ', against an example baseline of 4,' + effect;
+        case 'defense':
+          return plural(line.stops, 'stop') + ', against an example baseline of 1.5,' + effect;
+        case 'efficiency':
+          return 'Shooting at ' + fmt.fixed1(line.efg) + '%, against a 50% example baseline,' + effect;
+        case 'availability':
+          return plural(line.minutes, 'minute') + ', against an example baseline of 28,' + effect;
+        default:
+          return '';
+      }
+    }
+
+    function detail(driver, line) {
+      switch (driver.key) {
+        case 'scoring': return line.points + ' pts vs 16';
+        case 'creation': return line.assists + ' assists vs 4';
+        case 'defense': return line.stops + ' stops vs 1.5';
+        case 'efficiency': return fmt.fixed1(line.efg) + '% vs 50%';
+        case 'availability': return line.minutes + ' min vs 28';
+        default: return '';
+      }
+    }
+
+    var rows = {};
+    ranked.forEach(function (player, i) {
+      var last = player.lastGame;
+      var move = h('td', { class: 'num', text: fmt.pct(last.pct) });
+      setDirection(move, last.change);
+      var windowMove = h('td', { class: 'num', text: fmt.pct(player.windowPct) });
+      setDirection(windowMove, player.windowChange);
+      var btn = h('button', { type: 'button', class: 'team-btn' }, [
+        h('span', { class: 'team-name', text: player.name }),
+        h('span', { class: 'team-code', text: player.role + ', invented player' })
+      ]);
+      var tr = h('tr', {}, [
+        h('td', { class: 'num', text: String(i + 1) }),
+        h('th', { scope: 'row' }, [btn]),
+        h('td', { class: 'num', text: fmt.level(player.level) }),
+        move,
+        windowMove
+      ]);
+      tr.addEventListener('click', function () { setPlayer(player.id, player.games.length); });
+      rows[player.id] = tr;
+      body.appendChild(tr);
+    });
+
+    var chart = lineChart(chartHost, function () {
+      var player = state.player;
+      return {
+        lines: [{ values: player.levels }],
+        area: true,
+        base: D.MODEL.base,
+        markers: player.games.map(function (g) {
+          return { i: g.session, win: g.change >= 0, up: g.change >= 0, flag: g.diverges };
+        }),
+        selected: state.line ? state.line.session : null,
+        tip: function (i) {
+          var game = player.games.filter(function (g) { return g.session === i; })[0];
+          var lines = ['Level ' + fmt.level(player.levels[i])];
+          if (game) {
+            lines.push(game.points + ' pts, ' + game.assists + ' ast, ' + fmt.fixed1(game.efg) + '% shooting');
+            lines.push('Index ' + fmt.points(game.change) + ' (' + fmt.pct(game.pct) + ')');
+          } else if (i === 0) {
+            lines.push('Starting level');
+          }
+          return { title: i === 0 ? 'Starting level' : 'Example session ' + i, lines: lines };
+        },
+        onPick: function (session) {
+          var game = player.games.filter(function (g) { return g.session === session; })[0];
+          if (game) setPlayer(player.id, session);
+        },
+        label: player.name + ' example player index over ' + book.sessions + ' sessions.'
+      };
+    });
+
+    function renderLine() {
+      var player = state.player;
+      var line = state.line;
+      setText('#a-title', 'Session ' + line.session + ': ' + player.name);
+      var flag = $('#a-flag');
+      if (flag) {
+        flag.hidden = !line.diverges;
+        flag.textContent = line.diverges ? 'Big scoring night, index fell' : '';
+      }
+      var move = $('#a-move');
+      move.textContent = 'Index move ' + fmt.points(line.change) + ' pts (' + fmt.pct(line.pct) + ')';
+      setDirection(move, line.change);
+
+      var box = $('#a-explain');
+      clear(box);
+      var lead = player.name + ' scored ' + plural(line.points, 'point') + ' in example session ' + line.session +
+        ', with ' + plural(line.assists, 'assist') + ', ' + plural(line.stops, 'stop') + ', and ' +
+        fmt.fixed1(line.efg) + '% shooting in ' + plural(line.minutes, 'minute') + '.';
+      box.appendChild(h('p', { text: lead }));
+      if (line.diverges) {
+        box.appendChild(h('p', { text: 'A big scoring night, and the example index still fell. Points are only one driver. Efficiency and defense count too.' }));
+      }
+      var ups = line.drivers.filter(function (d) { return d.value > 0; });
+      var downs = line.drivers.filter(function (d) { return d.value < 0; });
+      function para(label, list) {
+        box.appendChild(h('p', {}, [
+          h('strong', { text: label + ' ' }),
+          list.length ? list.map(function (d) { return sentence(d, line); }).join(' ') : 'Nothing in this example model.'
+        ]));
+      }
+      if (line.change >= 0) { para('What helped.', ups); para('What hurt.', downs); }
+      else { para('What hurt.', downs); para('What helped.', ups); }
+
+      var host = $('#a-drivers');
+      clear(host);
+      var scale = Math.max.apply(null, line.drivers.map(function (d) { return Math.abs(d.value); }).concat([1]));
+      line.drivers.forEach(function (d) {
+        var bar = h('span', { class: 'driver-bar ' + (d.value >= 0 ? 'is-up' : 'is-down') });
+        bar.style.width = (Math.abs(d.value) / scale) * 50 + '%';
+        var val = h('div', { class: 'driver-val', text: fmt.points(d.value) });
+        setDirection(val, d.value);
+        host.appendChild(h('div', { class: 'driver' }, [
+          h('div', { class: 'driver-label' }, [h('strong', { text: d.label }), h('span', { text: detail(d, line) })]),
+          h('div', { class: 'driver-track', 'aria-hidden': 'true' }, [bar]),
+          val
+        ]));
+      });
+    }
+
+    function setPlayer(id, session) {
+      var player = book.byId[id];
+      if (!player) return;
+      state.player = player;
+      state.line = player.games.filter(function (g) { return g.session === session; })[0] || player.lastGame;
+      Object.keys(rows).forEach(function (key) {
+        rows[key].setAttribute('aria-selected', key === id ? 'true' : 'false');
+      });
+      setText('#a-chart-title', player.name + ', example player index');
+      renderLine();
+      chart.render();
+    }
+
+    var showBtn = $('#show-player-divergence');
+    if (showBtn) {
+      showBtn.addEventListener('click', function () {
+        setPlayer('ELL', book.sessions);
+      });
+    }
+
+    setPlayer(state.player.id, book.sessions);
   }
 
   /* ---------- Boot ---------- */
@@ -1089,6 +1401,7 @@
       explainer: initExplainer,
       movers: initMovers,
       womens: initWomens,
+      athletes: initAthletes,
       retail: initRetail,
       partners: initPartners
     };

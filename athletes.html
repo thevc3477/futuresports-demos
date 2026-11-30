@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Athlete Index Concept | FutureSports concept demos by Virginia Shipp</title>
+  <meta name="description" content="A mock index for individual player performance, with invented player names, a methodology sketch, and an example chart. A candidate's idea, not an announced product. Example data only.">
+  <meta name="theme-color" content="#0d1014">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Athlete Index Concept | Concept demo by Virginia Shipp">
+  <meta property="og:description" content="A sketch of a player performance index with invented athletes and numbers. Not announced by FutureSports.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="css/site.css">
+  <script>document.documentElement.className += ' js';</script>
+  <script src="js/data.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body data-page="athletes">
+<a class="skip" href="#main">Skip to content</a>
+<div class="top">
+  <div class="banner" role="note" aria-label="Example data notice">
+    <p>Concept demo. All numbers are example data, not real FSPI data.</p>
+  </div>
+  <header class="site-header on-dark">
+    <div class="wrap nav-row">
+      <a class="mark" href="index.html" aria-label="Home. Virginia Shipp concept demos">
+        <span class="mark-badge" aria-hidden="true">VS</span>
+        <span class="mark-text">
+          <span class="mark-name">Virginia Shipp</span>
+          <span class="mark-sub">Concept demos</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        Menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="explainer.html">Desk</a></li>
+          <li><a href="movers.html">Movers</a></li>
+          <li><a href="womens.html">Women's</a></li>
+          <li><a href="athletes.html" aria-current="page">Athletes</a></li>
+          <li><a href="retail.html">Retail</a></li>
+          <li><a href="firms.html">Firms</a></li>
+          <li><a href="partners.html">Partners</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+</div>
+
+<main id="main">
+  <section class="page-head on-dark">
+    <div class="wrap head-grid">
+      <div>
+        <p class="eyebrow"><span class="num">04</span> Future product line</p>
+        <h1>Athlete Index Concept</h1>
+        <p class="lede">A sketch of an index that follows one player, not a team. Invented names, invented numbers, and an invented scoring model.</p>
+      </div>
+      <aside class="why">
+        <h2 class="why-label">Why this could help FutureSports</h2>
+        <p>Fans often follow a player more closely than a club. A player index is a way into that attention, and into partnerships with athletes and creators, once the team indexes have their footing.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section flush-top" aria-labelledby="mock-title">
+    <div class="wrap">
+      <div class="callout callout-volt">
+        <strong>FutureSports has not announced a player index.</strong>
+        <p>This page is my idea, as a candidate. The twelve names are made up. They are not real athletes, and they are not on a real league roster.</p>
+      </div>
+
+      <header class="section-head gap-top">
+        <p class="kicker">Mock index</p>
+        <h2 id="mock-title">Example player index</h2>
+        <p class="section-intro">Twelve invented players over 20 example sessions. The stats are basketball-style so the idea is easy to read. They are not tied to the NBA or to any real season.</p>
+      </header>
+
+      <div class="controls">
+        <button class="btn btn-ghost" type="button" id="show-player-divergence">Show a big scoring night where the index fell</button>
+      </div>
+      <noscript><p class="callout">This demo draws its example numbers and chart with JavaScript. Turn it on to use the page.</p></noscript>
+
+      <div class="league-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h3 class="panel-title">Example index board</h3>
+            <span class="tag tag-example">Example data</span>
+          </div>
+          <div class="table-scroll">
+            <table class="table league-table">
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Player</th>
+                  <th scope="col" class="num">Level</th>
+                  <th scope="col" class="num">Last session</th>
+                  <th scope="col" class="num">20 sessions</th>
+                </tr>
+              </thead>
+              <tbody id="a-table-body"></tbody>
+            </table>
+          </div>
+          <p class="note mt-sm">Example base level: 1,000. Names are invented and do not refer to real people.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3 class="panel-title" id="a-chart-title">Example player index</h3>
+            <span class="tag tag-example">Example data</span>
+          </div>
+          <div class="chart" id="a-chart"></div>
+          <ul class="legend" aria-label="Chart legend">
+            <li><span class="swatch win" aria-hidden="true"></span>Filled dot: index rose</li>
+            <li><span class="swatch loss" aria-hidden="true"></span>Hollow dot: index fell</li>
+            <li><span class="swatch ring" aria-hidden="true"></span>Ring: big scoring night, index fell</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel breakdown gap-top">
+        <div>
+          <p class="kicker">Latest example session</p>
+          <span class="flag" id="a-flag" hidden></span>
+          <h3 class="breakdown-title" id="a-title"></h3>
+          <p class="breakdown-move" id="a-move"></p>
+          <div class="prose" id="a-explain" aria-live="polite"></div>
+        </div>
+        <div>
+          <div class="panel-head">
+            <h3 class="panel-title">Example drivers, in index points</h3>
+            <span class="tag tag-example">Example model</span>
+          </div>
+          <div class="drivers" id="a-drivers"></div>
+          <p class="note mt-sm">These drivers and weights are invented. They are not an FSPI methodology.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint" aria-labelledby="method-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Methodology sketch</p>
+        <h2 id="method-title">What could move a player index</h2>
+        <p class="section-intro">A scoring night is not the whole story. The mock model below is a placeholder I invented so that point is visible.</p>
+      </header>
+      <div class="model-grid">
+        <div class="model-item">
+          <h3>Scoring</h3>
+          <p class="model-weight">0.15 per point</p>
+          <p>Points above or below an example baseline of 16.</p>
+        </div>
+        <div class="model-item">
+          <h3>Creation</h3>
+          <p class="model-weight">0.28 per assist</p>
+          <p>Assists above or below an example baseline of 4.</p>
+        </div>
+        <div class="model-item">
+          <h3>Defense</h3>
+          <p class="model-weight">0.45 per stop</p>
+          <p>Stops, an invented count of steals and blocks, against a baseline of 1.5.</p>
+        </div>
+        <div class="model-item">
+          <h3>Efficiency</h3>
+          <p class="model-weight">0.12 per percentage point</p>
+          <p>Shooting efficiency against a 50% example baseline.</p>
+        </div>
+        <div class="model-item">
+          <h3>Availability</h3>
+          <p class="model-weight">0.08 per minute</p>
+          <p>Minutes above or below an example baseline of 28.</p>
+        </div>
+      </div>
+      <div class="grid-3 gap-top">
+        <div class="idea">
+          <span class="tag tag-confirm">Open question</span>
+          <h3>Who is in the index</h3>
+          <p>A player index needs a rule for call-ups, injuries, and players who change teams mid-season.</p>
+        </div>
+        <div class="idea">
+          <span class="tag tag-confirm">Open question</span>
+          <h3>One sport or many</h3>
+          <p>The mock stats here are basketball-style. A real line would pick a sport, a data feed, and a license before any number went public.</p>
+        </div>
+        <div class="idea">
+          <span class="tag tag-confirm">Open question</span>
+          <h3>Rights and consent</h3>
+          <p>A player product touches league rights and, often, the athlete. That conversation comes before a launch, not after.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="why-title">
+    <div class="wrap split">
+      <header class="section-head">
+        <p class="kicker">Why it matters</p>
+        <h2 id="why-title">Fans, athletes, and a later product line</h2>
+        <p class="section-intro">Three reasons to explore it after the team indexes are working. Not a reason to skip December 15.</p>
+      </header>
+      <dl class="about-list">
+        <div>
+          <dt>Fan engagement</dt>
+          <dd>A lot of fans follow one player across seasons and even across teams. A player index gives them a number that moves with that person, the way a team index moves with a club.</dd>
+        </div>
+        <div>
+          <dt>Athlete and creator partnerships</dt>
+          <dd>Players and the people who cover them already have audiences. A clear, licensed index is something those partners can show, explain, and build around.</dd>
+        </div>
+        <div>
+          <dt>A new product line</dt>
+          <dd>Team indexes are the business today: MLB live, NBA on December 15. A player index is a later line, with its own methodology, rights, and onboarding. This page is the sketch I would bring to that conversation.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer on-dark">
+  <div class="wrap footer-row">
+    <div>
+      <p class="footer-line">Built by Virginia Shipp as a concept portfolio for FutureSports. Example data only.</p>
+      <p class="footer-fine">Not affiliated with or endorsed by FutureSports, CME Group, the NBA, or MLB. Nothing here is financial advice. Contact: <a href="mailto:virginiashipp21@gmail.com">virginiashipp21@gmail.com</a></p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="footer-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="explainer.html">Desk</a></li>
+        <li><a href="movers.html">Movers</a></li>
+        <li><a href="womens.html">Women's</a></li>
+        <li><a href="athletes.html">Athletes</a></li>
+        <li><a href="retail.html">Retail</a></li>
+        <li><a href="firms.html">Firms</a></li>
+        <li><a href="partners.html">Partners</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

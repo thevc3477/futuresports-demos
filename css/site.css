@@ -341,8 +341,8 @@ strong {
 
 .site-nav a {
   display: block;
-  padding: 19px 13px;
-  font-size: 0.94rem;
+  padding: 19px 10px;
+  font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
   color: var(--on-dark-muted);
@@ -503,6 +503,13 @@ strong {
   justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
 }
 
 .hero-panel-team {
@@ -800,6 +807,84 @@ strong {
 .tag-kind {
   background: var(--paper-2);
   color: var(--ink);
+}
+
+.tag-live {
+  background: var(--volt);
+  color: var(--ink);
+}
+
+.league-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.league-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 58px;
+  padding: 8px 14px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  text-align: left;
+}
+
+.league-tab-name {
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.league-tab-status {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.league-tab[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--on-dark);
+  border-color: var(--ink);
+}
+
+.league-tab[aria-selected="true"] .league-tab-status {
+  color: var(--volt);
+}
+
+.league-tab.is-future {
+  background: transparent;
+  color: var(--muted);
+  border-style: dashed;
+  cursor: default;
+}
+
+.league-note {
+  margin: 0 0 8px;
+  max-width: 70em;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.demo-line {
+  margin-top: 8px;
+}
+
+.demo-line strong {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .panel {

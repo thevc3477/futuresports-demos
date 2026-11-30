@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Daily Movers Recap for X | FutureSports concept demos by Virginia Shipp</title>
-  <meta name="description" content="A daily index movers post and share card for X, built from one example session. Concept demo by Virginia Shipp. Example data only.">
+  <meta name="description" content="A daily index movers post and share card for X. Switch between MLB, which is live, and the NBA, launching December 15. Concept demo. Example data only.">
   <meta name="theme-color" content="#0d1014">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Daily Movers Recap for X | Concept demo by Virginia Shipp">
@@ -42,6 +42,7 @@
           <li><a href="explainer.html">Desk</a></li>
           <li><a href="movers.html" aria-current="page">Movers</a></li>
           <li><a href="womens.html">Women's</a></li>
+          <li><a href="athletes.html">Athletes</a></li>
           <li><a href="retail.html">Retail</a></li>
           <li><a href="firms.html">Firms</a></li>
           <li><a href="partners.html">Partners</a></li>
@@ -57,11 +58,11 @@
       <div>
         <p class="eyebrow"><span class="num">02</span> Distribution</p>
         <h1>Daily Movers Recap for X</h1>
-        <p class="lede">One example session in. One post and one share card out. The biggest gainers, the biggest losers, and the one move worth explaining.</p>
+        <p class="lede">One example session in. One post and one share card out. Switch the league: MLB is live now, and the NBA launches December 15.</p>
       </div>
       <aside class="why">
         <h2 class="why-label">Why this helps FutureSports</h2>
-        <p>The indexes move every game night. A short daily recap keeps them in the sports conversation where fans already are, and gives brokers and partners something easy to repost.</p>
+        <p>The indexes move every game night, and soon that means more than one league. A short daily recap keeps them in the sports conversation and gives brokers something easy to repost.</p>
       </aside>
     </div>
   </section>
@@ -73,6 +74,22 @@
         <h2 id="board-title">Pick a session, find the movers</h2>
         <p class="section-intro" id="movers-session-label">Example session.</p>
       </header>
+
+      <div class="league-switch" data-league-switch role="tablist" aria-label="League">
+        <button class="league-tab" type="button" role="tab" id="tab-mlb" data-league="mlb" aria-selected="true">
+          <span class="league-tab-name">MLB</span>
+          <span class="league-tab-status">Live</span>
+        </button>
+        <button class="league-tab" type="button" role="tab" id="tab-nba" data-league="nba" aria-selected="false">
+          <span class="league-tab-name">NBA</span>
+          <span class="league-tab-status">Launching Dec 15</span>
+        </button>
+        <span class="league-tab is-future"><span class="league-tab-name">NFL</span><span class="league-tab-status">Possible future</span><span class="sr-only">Not a listed product.</span></span>
+        <span class="league-tab is-future"><span class="league-tab-name">NHL</span><span class="league-tab-status">Possible future</span><span class="sr-only">Not a listed product.</span></span>
+        <span class="league-tab is-future"><span class="league-tab-name">Soccer</span><span class="league-tab-status">Possible future</span><span class="sr-only">Not a listed product.</span></span>
+      </div>
+      <p class="league-note" id="league-note">MLB team index futures are listed on CME now. Every number below is example data, not a real FSPI level.</p>
+      <p class="note">NFL, NHL, and soccer are shown only as possible later leagues. They are not listed products, and this site does not claim they exist.</p>
 
       <div class="controls">
         <div class="field">
@@ -143,7 +160,7 @@
         <figure class="share-wrap">
           <div class="share-card on-dark" id="share-card">
             <div class="sc-top">
-              <div class="sc-title">NBA index<br><em>movers</em></div>
+              <div class="sc-title" id="sc-title">MLB index<br><em>movers</em></div>
               <div class="sc-session"><strong id="sc-session">Example session</strong><br>Not a real trading day</div>
             </div>
             <div class="sc-cols">
@@ -208,7 +225,7 @@
   <div class="wrap footer-row">
     <div>
       <p class="footer-line">Built by Virginia Shipp as a concept portfolio for FutureSports. Example data only.</p>
-      <p class="footer-fine">Not affiliated with or endorsed by FutureSports, CME Group, or the NBA. Nothing here is financial advice. Contact: <a href="mailto:virginiashipp21@gmail.com">virginiashipp21@gmail.com</a></p>
+      <p class="footer-fine">Not affiliated with or endorsed by FutureSports, CME Group, the NBA, or MLB. Nothing here is financial advice. Contact: <a href="mailto:virginiashipp21@gmail.com">virginiashipp21@gmail.com</a></p>
     </div>
     <nav aria-label="Footer">
       <ul class="footer-nav">
